@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --bg-alabaster: #FAF8F3;
+  --bg-surface: #FFFFFF;
+  --bg-sand: #F2EDE3;
+  --ink-obsidian: #141210;
+  --ink-slate: #524E48;
+  --ink-muted: #7C766E;
+  --border-hairline: rgba(20, 18, 16, 0.10);
+  --accent-saffron: #D94F21;
+  --accent-saffron-hover: #B83E16;
+}
+
+html[data-contrast="high"] {
+  --bg-alabaster: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-sand: #EFECE6;
+  --ink-obsidian: #000000;
+  --ink-slate: #1C1917;
+  --ink-muted: #292524;
+  --border-hairline: rgba(0, 0, 0, 0.35);
+  --accent-saffron: #B83209;
+  --accent-saffron-hover: #8C2304;
+}
+
+html[data-contrast="high"] body {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--accent-saffron);
+  color: #FAF8F3;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-obsidian);
+  font-family: "DM Sans", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: "Libre Baskerville", Georgia, "Noto Sans Devanagari", serif;
+  font-weight: 400;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-saffron);
+  outline-offset: 2px;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.ken-burns {
+  animation: kenBurns 7.5s ease-out forwards;
+}
+
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -16px rgba(20, 18, 16, 0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .ken-burns,
+  .hover-lift {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media print {
+  header, nav, footer, button, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

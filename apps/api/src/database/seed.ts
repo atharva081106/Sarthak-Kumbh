@@ -1,0 +1,428 @@
+import * as argon2 from 'argon2';
+import { Pool } from 'pg';
+
+async function seed() {
+  const databaseUrl =
+    process.env.DATABASE_URL ||
+    'postgresql://sarthak:sarthak_dev_password_change_me@localhost:5432/sarthak_kumbh';
+
+  const pool = new Pool({ connectionString: databaseUrl });
+
+  try {
+    // 1. Roles (PRD Section 3.3)
+    const roles = [
+      ['public', 'Browse public information without registration'],
+      ['registered', 'Save itineraries and preferences'],
+      ['verified_provider', 'Manage verified business listings'],
+      ['transport_operator', 'Update assigned fleet and routes'],
+      ['parking_operator', 'Update capacity and occupancy for assigned facilities'],
+      ['content_editor', 'Create and submit content for review'],
+      ['content_reviewer', 'Verify and approve content submitted by others'],
+      ['moderator', 'Review community reports and business complaints'],
+      ['volunteer', 'Submit field reports under controlled permissions'],
+      ['authority', 'Access authorised operational dashboards and publish official advisories'],
+      ['super_admin', 'Manage platform configuration and access'],
+    ];
+
+    for (const [name, description] of roles) {
+      await pool.query(
+        `INSERT INTO roles (name, description) VALUES ($1, $2) ON CONFLICT (name) DO NOTHING`,
+        [name, description],
+      );
+    }
+
+    // 2. Staff Accounts (for verification workflow & RBAC)
+    const adminPass = await argon2.hash('SarthakAdmin#2027!');
+    const reviewerPass = await argon2.hash('SarthakReviewer#2027!');
+    const editorPass = await argon2.hash('SarthakEditor#2027!');
+
+    const upsertUser = async (email: string, hash: string, fullName: string, roleName: string) => {
+      const res = await pool.query(
+        `INSERT INTO users (email, password_hash, full_name, preferred_language)
+         VALUES ($1, $2, $3, 'en')
+         ON CONFLICT (email) DO UPDATE SET full_name = EXCLUDED.full_name
+         RETURNING id`,
+        [email, hash, fullName],
+      );
+      const userId = res.rows[0].id;
+      const roleRes = await pool.query(`SELECT id FROM roles WHERE name = $1`, [roleName]);
+      if (roleRes.rows[0]) {
+        await pool.query(
+          `INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+          [userId, roleRes.rows[0].id],
+        );
+      }
+      return userId;
+    };
+
+    const adminId = await upsertUser('admin@sarthakkumbh.example', adminPass, 'Platform Super Admin', 'super_admin');
+    const reviewerId = await upsertUser('reviewer@sarthakkumbh.example', reviewerPass, 'Cultural Content Reviewer', 'content_reviewer');
+    const editorId = await upsertUser('editor@sarthakkumbh.example', editorPass, 'Heritage Content Editor', 'content_editor');
+
+    // 3. Real Transit Organisation: Nashik Mahanagar Parivahan Mahamandal Ltd (Citilinc)
+    const existingOrg = await pool.query(
+      `SELECT id FROM organisations WHERE name = 'Nashik Mahanagar Parivahan Mahamandal Ltd (Citilinc)'`,
+    );
+    let transportOrgId = existingOrg.rows[0]?.id ?? null;
+    if (!transportOrgId) {
+      const orgRes = await pool.query(
+        `INSERT INTO organisations (name, org_type, verified)
+         VALUES ('Nashik Mahanagar Parivahan Mahamandal Ltd (Citilinc)', 'transport_operator', true)
+         RETURNING id`,
+      );
+      transportOrgId = orgRes.rows[0].id;
+    }
+
+    // 4. Verified Spiritual Destinations (Real Nashik & Trimbakeshwar sites)
+    const destinations = [
+      {
+        slug: 'ramkund-panchavati',
+        name_en: 'Ramkund Ghat',
+        name_hi: 'रामकुंड घाट',
+        name_mr: 'रामकुंड घाट',
+        category: 'ghat',
+        zone: 'Nashik',
+        address: 'Panchavati, Nashik, Maharashtra 422003',
+        lat: 20.0086,
+        lng: 73.7921,
+        desc_en: 'Sacred bathing ghat on the Godavari River in Panchavati and central bathing site for Nashik Simhastha Kumbh Amrit Snan.',
+        desc_hi: 'पंचवटी में गोदावरी नदी के तट पर पवित्र स्नान घाट और नासिक सिंहस्थ कुंभ अमृत स्नान का प्रमुख स्थल।',
+        desc_mr: 'पंचवटीतील गोदावरी नदीकाठचा पवित्र स्नान घाट आणि नाशिक सिंहस्थ कुंभ अमृत स्नानाचे मुख्य ठिकाण.',
+        etiquette_en: 'Remove footwear before stepping onto the inner ghat steps. Follow designated entry and exit lanes on Snan days.',
+        timings: { open: '00:00', close: '23:59', note: 'Open 24 hours; best visited 06:00–20:00' },
+        accessibility: { wheelchair: true, drinkingWater: true, medicalPost: true },
+        status: 'open',
+        source: 'Nashik District Tourism & Heritage Records',
+      },
+      {
+        slug: 'kalaram-temple-panchavati',
+        name_en: 'Shree Kalaram Mandir',
+        name_hi: 'श्री कालाराम मंदिर',
+        name_mr: 'श्री काळाराम मंदिर',
+        category: 'temple',
+        zone: 'Nashik',
+        address: 'Panchavati, Nashik, Maharashtra 422003',
+        lat: 20.0074,
+        lng: 73.7966,
+        desc_en: 'Historic black-stone temple dedicated to Lord Rama, built in 1792 by Rangarao Pardeshi in Panchavati.',
+        desc_hi: '1792 में निर्मित भगवान राम को समर्पित ऐतिहासिक काले पत्थर का मंदिर।',
+        desc_mr: '१७९२ मध्ये बांधलेले प्रभू श्रीरामाला समर्पित ऐतिहासिक काळ्या पाषाणातील मंदिर.',
+        etiquette_en: 'Maintain silence inside the sanctum courtyard. Photography is restricted inside the garbhagriha.',
+        timings: { open: '05:30', close: '21:30' },
+        accessibility: { wheelchair: true, drinkingWater: true },
+        status: 'open',
+        source: 'Panchavati Temple Records',
+      },
+      {
+        slug: 'sita-gufa-panchavati',
+        name_en: 'Sita Gufa (Sita Gumpha)',
+        name_hi: 'सीता गुफा',
+        name_mr: 'सीता गुंफा',
+        category: 'heritage',
+        zone: 'Nashik',
+        address: 'Near Kalaram Temple, Panchavati, Nashik, Maharashtra 422003',
+        lat: 20.0079,
+        lng: 73.7975,
+        desc_en: 'Sacred cave near Kalaram Mandir in Panchavati featuring an underground shrine housing a Shivlinga.',
+        desc_hi: 'पंचवटी में कालाराम मंदिर के पास स्थित पवित्र गुफा।',
+        desc_mr: 'पंचवटीतील काळाराम मंदिराजवळील पवित्र गुंफा.',
+        etiquette_en: 'Narrow stairway access inside the cave; follow queue attendants.',
+        timings: { open: '06:00', close: '21:00' },
+        accessibility: { wheelchair: false, drinkingWater: true },
+        status: 'open',
+        source: 'Nashik Heritage Directory',
+      },
+      {
+        slug: 'trimbakeshwar-jyotirlinga',
+        name_en: 'Shree Trimbakeshwar Jyotirlinga Temple',
+        name_hi: 'श्री त्र्यंबकेश्वर ज्योतिर्लिंग मंदिर',
+        name_mr: 'श्री त्र्यंबकेश्वर ज्योतिर्लिंग मंदिर',
+        category: 'temple',
+        zone: 'Trimbakeshwar',
+        address: 'Trimbak, Nashik District, Maharashtra 422212',
+        lat: 19.9322,
+        lng: 73.5308,
+        desc_en: 'One of the twelve sacred Jyotirlingas of Lord Shiva, situated at the foothills of Brahmagiri near the origin of the Godavari River.',
+        desc_hi: 'भगवान शिव के बारह पवित्र ज्योतिर्लिंगों में से एक, ब्रह्मगिरि पर्वत की तलहटी में स्थित।',
+        desc_mr: 'बारा ज्योतिर्लिंगांपैकी एक पवित्र शिवमंदिर, ब्रह्मगिरी पर्वताच्या पायथ्याशी स्थित.',
+        etiquette_en: 'Traditional attire is required for garbhagriha darshan. Official queue passes are managed by the Temple Trust.',
+        timings: { open: '05:30', close: '21:00' },
+        accessibility: { wheelchair: true, drinkingWater: true, cloakroom: true },
+        status: 'open',
+        source: 'Shree Trimbakeshwar Devasthan Trust',
+      },
+      {
+        slug: 'kushavarta-kund-trimbakeshwar',
+        name_en: 'Kushavarta Kund',
+        name_hi: 'कुशावर्त कुंड',
+        name_mr: 'कुशावर्त कुंड',
+        category: 'kund',
+        zone: 'Trimbakeshwar',
+        address: 'Trimbak, Nashik District, Maharashtra 422212',
+        lat: 19.9336,
+        lng: 73.5335,
+        desc_en: 'Sacred water tank in Trimbakeshwar where the Godavari River symbolically re-emerges; primary Amrit Snan site in Trimbak.',
+        desc_hi: 'त्र्यंबकेश्वर का पवित्र कुंड जहाँ गोदावरी प्रकट होती हैं; त्र्यंबक में मुख्य स्नान स्थल।',
+        desc_mr: 'त्र्यंबकेश्वरमधील पवित्र कुंड जिथे गोदावरी प्रकट होते; त्र्यंबक येथील मुख्य स्नान स्थळ.',
+        etiquette_en: 'Avoid using soap or plastics in the kund water.',
+        timings: { open: '06:00', close: '20:00' },
+        accessibility: { wheelchair: false, drinkingWater: true },
+        status: 'open',
+        source: 'Trimbakeshwar Municipal & Heritage Records',
+      },
+      {
+        slug: 'muktidham-nashik-road',
+        name_en: 'Muktidham Temple',
+        name_hi: 'मुक्तिधाम मंदिर',
+        name_mr: 'मुक्तिधाम मंदिर',
+        category: 'temple',
+        zone: 'Nashik Road',
+        address: 'Nashik Road, Nashik, Maharashtra 422101',
+        lat: 19.9511,
+        lng: 73.8371,
+        desc_en: 'White Makrana marble temple complex near Nashik Road Railway Station featuring replicas of the 12 Jyotirlingas and Bhagavad Gita verses.',
+        desc_hi: 'नासिक रोड रेलवे स्टेशन के पास सफेद संगमरमर से निर्मित मंदिर परिसर।',
+        desc_mr: 'नाशिक रोड रेल्वे स्थानकाजवळील पांढऱ्या संगमरवरातील मंदिर संकुल.',
+        etiquette_en: 'Footwear must be deposited at the entrance stand.',
+        timings: { open: '06:00', close: '20:00' },
+        accessibility: { wheelchair: true, drinkingWater: true },
+        status: 'open',
+        source: 'Nashik District Tourism Records',
+      },
+      {
+        slug: 'tapovan-nashik',
+        name_en: 'Tapovan & Kapila-Godavari Sangam',
+        name_hi: 'तपोवन एवं कपिला-गोदावरी संगम',
+        name_mr: 'तपोवन आणि कपिला-गोदावरी संगम',
+        category: 'heritage',
+        zone: 'Nashik',
+        address: 'Tapovan, Panchavati East, Nashik, Maharashtra 422003',
+        lat: 20.0029,
+        lng: 73.8124,
+        desc_en: 'Confluence of the Kapila and Godavari rivers in Panchavati East, associated with the Vanvas period.',
+        desc_hi: 'कपिला और गोदावरी नदी का संगम स्थल।',
+        desc_mr: 'कपिला आणि गोदावरी नद्यांचा संगम.',
+        etiquette_en: 'Keep the riverbank clean and stay within marked safety railings.',
+        timings: { open: '06:00', close: '20:00' },
+        accessibility: { wheelchair: true, drinkingWater: true },
+        status: 'open',
+        source: 'Nashik Heritage Records',
+      },
+      {
+        slug: 'ganga-godavari-ramkund',
+        name_en: 'Shree Ganga Godavari Mandir',
+        name_hi: 'श्री गंगा गोदावरी मंदिर',
+        name_mr: 'श्री गंगा गोदावरी मंदिर',
+        category: 'temple',
+        zone: 'Nashik',
+        address: 'Ramkund, Panchavati, Nashik, Maharashtra 422003',
+        lat: 20.0084,
+        lng: 73.7920,
+        desc_en: 'Historic shrine at Ramkund whose inner sanctum traditionally opens once every 12 years during the Simhastha Kumbh Mela.',
+        desc_hi: 'रामकुंड स्थित पवित्र मंदिर जिसका गर्भगृह परंपरागत रूप से 12 वर्षों में एक बार सिंहस्थ कुंभ मेले के दौरान खुलता है।',
+        desc_mr: 'रामकुंडावरील पवित्र मंदिर, ज्याचा गाभारा परंपरेनुसार १२ वर्षांतून एकदा सिंहस्थ कुंभमेळ्यात उघडतो.',
+        etiquette_en: 'Outer ghat darshan is open daily; inner sanctum access follows Simhastha traditions.',
+        timings: { open: '05:30', close: '21:00' },
+        accessibility: { wheelchair: true, drinkingWater: true },
+        status: 'open',
+        source: 'Nashik Kumbh & Panchavati Temple Records',
+      },
+      {
+        slug: 'kapaleshwar-temple-panchavati',
+        name_en: 'Shree Kapaleshwar Mahadev Mandir',
+        name_hi: 'श्री कपालेश्वर महादेव मंदिर',
+        name_mr: 'श्री कपालेश्वर महादेव मंदिर',
+        category: 'temple',
+        zone: 'Nashik',
+        address: 'Near Ramkund, Panchavati, Nashik, Maharashtra 422003',
+        lat: 20.0082,
+        lng: 73.7931,
+        desc_en: 'Ancient Shiva temple overlooking Ramkund, uniquely known for not having a Nandi idol in front of the sanctum.',
+        desc_hi: 'रामकुंड के पास स्थित प्राचीन शिव मंदिर, जहाँ नंदी की प्रतिमा नहीं है।',
+        desc_mr: 'रामकुंडाजवळील प्राचीन शिवमंदिर, जेथे नंदीची मूर्ती नसण्याची अनोखी परंपरा आहे.',
+        etiquette_en: 'Morning abhishek 05:30–12:00; evening aarti around 19:00.',
+        timings: { open: '05:00', close: '22:00' },
+        accessibility: { wheelchair: false, drinkingWater: true },
+        status: 'open',
+        source: 'Kapaleshwar Mandir / Nashik Heritage Records',
+      },
+      {
+        slug: 'sundarnarayan-temple-nashik',
+        name_en: 'Sundarnarayan Temple',
+        name_hi: 'सुंदरनारायण मंदिर',
+        name_mr: 'सुंदरनारायण मंदिर',
+        category: 'temple',
+        zone: 'Nashik',
+        address: 'Near Ahilyabai Holkar Bridge, Panchavati, Nashik 422003',
+        lat: 20.0068,
+        lng: 73.7917,
+        desc_en: '18th-century black-stone temple dedicated to Lord Vishnu, aligned so morning sunlight illuminates the deity.',
+        desc_hi: 'गोदावरी तट पर 18वीं शताब्दी का भगवान विष्णु को समर्पित काले पत्थर का मंदिर।',
+        desc_mr: 'गोदावरी काठावरील १८ व्या शतकातील भगवान विष्णूंचे काळ्या पाषाणातील मंदिर.',
+        etiquette_en: 'Closed in the afternoon between 12:00 and 16:00.',
+        timings: { open: '06:00', close: '21:00' },
+        accessibility: { wheelchair: false, drinkingWater: true },
+        status: 'open',
+        source: 'Nashik Heritage & Temple Records',
+      },
+    ];
+
+    for (const d of destinations) {
+      await pool.query(
+        `INSERT INTO destinations (
+          slug, name_en, name_hi, name_mr, category, zone, address, geom,
+          description_en, description_hi, description_mr, etiquette_en,
+          timings_json, accessibility_json, operational_status,
+          data_owner, source_name, verification_status, submitted_by, verified_by, last_verified_at
+        ) VALUES (
+          $1,$2,$3,$4,$5,$6,$7, ST_SetSRID(ST_MakePoint($8, $9), 4326)::geography,
+          $10,$11,$12,$13,$14::jsonb,$15::jsonb,$16,
+          $17,$17,'verified',$18,$19,NOW()
+        )
+        ON CONFLICT (slug) DO UPDATE SET
+          name_en = EXCLUDED.name_en,
+          address = EXCLUDED.address,
+          description_en = EXCLUDED.description_en,
+          timings_json = EXCLUDED.timings_json,
+          source_name = EXCLUDED.source_name,
+          last_verified_at = NOW()`,
+        [
+          d.slug, d.name_en, d.name_hi, d.name_mr, d.category, d.zone, d.address, d.lng, d.lat,
+          d.desc_en, d.desc_hi, d.desc_mr, d.etiquette_en,
+          JSON.stringify(d.timings), JSON.stringify(d.accessibility), d.status,
+          d.source, editorId, reviewerId,
+        ],
+      );
+    }
+
+    // 5. Real Citilinc & MSRTC Public Transport Routes & Stops
+    await pool.query(`DELETE FROM transport_routes WHERE route_code IN ('KUMBH-S1','KUMBH-S2','KUMBH-A1')`);
+
+    const routes = [
+      ['245', 'Citilinc 245: Nashik Road Railway Station – Trimbakeshwar', 'सिटीलिंक 245: नासिक रोड स्टेशन – त्र्यंबकेश्वर', 'सिटीलिंक २४५: नाशिक रोड स्थानक – त्र्यंबकेश्वर', 'city_bus', 'Nashik Road Railway Station', 'Trimbakeshwar (Jawahar Phata)', '04:40', '21:00', 20, 0, true],
+      ['266I', 'Citilinc 266I: Nashik Road Railway Station – Panchavati Karanja / Nimani', 'सिटीलिंक 266I: नासिक रोड स्टेशन – पंचवटी कारंजा / निमाणी', 'सिटीलिंक २६६I: नाशिक रोड स्थानक – पंचवटी कारंजा / निमाणी', 'city_bus', 'Nashik Road Railway Station', 'Panchavati Karanja / Nimani', '05:30', '21:30', 20, 0, true],
+      ['MSRTC-TBK', 'CBS / Nimani – Trimbakeshwar Frequent Service', 'सीबीएस / निमाणी – त्र्यंबकेश्वर बस सेवा', 'सीबीएस / निमाणी – त्र्यंबकेश्वर बस सेवा', 'intercity', 'Central Bus Stand (CBS) / Nimani', 'Trimbakeshwar Bus Stand', '05:00', '22:00', 15, 0, true],
+    ];
+
+    for (const r of routes) {
+      await pool.query(
+        `INSERT INTO transport_routes (
+          route_code, name_en, name_hi, name_mr, route_type,
+          origin_name, destination_name, first_service, last_service,
+          frequency_mins, fare_inr, is_accessible, operator_id, source_name
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'Citilinc / MSRTC Schedules (1-Day Citilinc Pass ₹110; confirm stage fare on board)')
+        ON CONFLICT (route_code) DO UPDATE SET
+          name_en = EXCLUDED.name_en,
+          origin_name = EXCLUDED.origin_name,
+          destination_name = EXCLUDED.destination_name,
+          first_service = EXCLUDED.first_service,
+          last_service = EXCLUDED.last_service,
+          frequency_mins = EXCLUDED.frequency_mins,
+          source_name = EXCLUDED.source_name`,
+        [...r, transportOrgId],
+      );
+    }
+
+    const stops = [
+      ['STOP-NR', 'Nashik Road Railway Station Bus Hub', 'नासिक रोड रेलवे स्टेशन', 'नाशिक रोड रेल्वे स्थानक', 73.8421, 19.9478, true, ['245', '266I']],
+      ['STOP-CBS', 'Central Bus Stand (CBS) Nashik', 'सेंट्रल बस स्टैंड नासिक', 'मध्यवर्ती बस स्थानक नाशिक', 73.7847, 19.9975, true, ['245', 'MSRTC-TBK']],
+      ['STOP-NIMANI', 'Nimani Bus Stand (Panchavati)', 'निमाणी बस स्टैंड (पंचवटी)', 'निमाणी बस स्थानक (पंचवटी)', 73.7945, 20.0112, true, ['266I', 'MSRTC-TBK']],
+      ['STOP-TRIMBAK', 'Trimbakeshwar Bus Stand / Jawahar Phata', 'त्र्यंबकेश्वर बस स्टैंड', 'त्र्यंबकेश्वर बस स्थानक', 73.5352, 19.9344, true, ['245', 'MSRTC-TBK']],
+    ];
+
+    for (const s of stops) {
+      await pool.query(
+        `INSERT INTO transport_stops (stop_code, name_en, name_hi, name_mr, geom, is_accessible, route_ids, source_name)
+         VALUES ($1,$2,$3,$4, ST_SetSRID(ST_MakePoint($5, $6), 4326)::geography, $7, $8::jsonb, 'Citilinc / MSRTC Stop Directory')
+         ON CONFLICT (stop_code) DO UPDATE SET
+           name_en = EXCLUDED.name_en,
+           route_ids = EXCLUDED.route_ids`,
+        [s[0], s[1], s[2], s[3], s[4], s[5], s[6], JSON.stringify(s[7])],
+      );
+    }
+
+    // 6. Parking Zones (Status set to 'unknown' until live sensor/operator feed is active — PRD Module F)
+    await pool.query(`DELETE FROM parking_locations`);
+    const parkings = [
+      ['Adgaon Naka Outer Holding Zone', 'आडगाँव नाका पार्किंग', 'आडगाव नाका पार्किंग', 'Nashik', 73.8485, 20.0321, 0, true, '266I'],
+      ['Trimbak Road Holding Zone', 'त्र्यंबक रोड पार्किंग ज़ोन', 'त्र्यंबक रोड पार्किंग झोन', 'Trimbakeshwar', 73.5620, 19.9410, 0, true, '245'],
+    ];
+    for (const p of parkings) {
+      const pRes = await pool.query(
+        `INSERT INTO parking_locations (name_en, name_hi, name_mr, zone, geom, total_capacity, is_accessible, shuttle_route_code)
+         VALUES ($1,$2,$3,$4, ST_SetSRID(ST_MakePoint($5, $6), 4326)::geography, $7, $8, $9)
+         RETURNING id`,
+        p,
+      );
+      await pool.query(
+        `INSERT INTO parking_status (parking_id, occupied_count, status, updated_by)
+         VALUES ($1, 0, 'unknown', $2)`,
+        [pRes.rows[0].id, adminId],
+      );
+    }
+
+    // 7. Verified Real Pilgrim Institutions (No fabricated phone numbers or made-up prices)
+    await pool.query(`DELETE FROM accommodations`);
+    await pool.query(
+      `INSERT INTO accommodations (name_en, name_hi, name_mr, stay_type, address, geom, availability_status, availability_source, is_accessible, is_sponsored, verification_status)
+       VALUES
+       ('Shree Gajanan Maharaj Sansthan Bhakt Niwas', 'श्री गजानन महाराज संस्थान भक्त निवास', 'श्री गजानन महाराज संस्थान भक्त निवास', 'dharamshala', 'Trimbakeshwar, Nashik District, Maharashtra 422212', ST_SetSRID(ST_MakePoint(73.5340, 19.9338), 4326)::geography, 'unknown', 'Confirm availability directly at Sansthan office', true, false, 'verified')`,
+    );
+
+    await pool.query(`DELETE FROM businesses`);
+    await pool.query(
+      `INSERT INTO businesses (name_en, name_hi, name_mr, category, address, geom, operating_hours, is_accessible, is_sponsored, verification_status)
+       VALUES
+       ('Panchavati Municipal Drinking Water Point', 'पंचवटी पेयजल केंद्र', 'पंचवटी पिण्याचे पाणी केंद्र', 'drinking_water', 'Ramkund Approach, Panchavati, Nashik 422003', ST_SetSRID(ST_MakePoint(73.7924, 20.0083), 4326)::geography, '24x7 (Snan Days)', true, false, 'verified')`,
+    );
+
+    // 8. Real Verified Emergency Contacts (Government of India / Nashik District / Nashik City Police)
+    await pool.query(`DELETE FROM emergency_facilities`);
+    await pool.query(
+      `INSERT INTO emergency_facilities (name_en, name_hi, name_mr, facility_type, phone_number, address, geom, is_24x7, source_name)
+       VALUES
+       ('National Emergency Response (Police / Fire / Disaster)', 'राष्ट्रीय आपातकालीन सेवा', 'राष्ट्रीय आपत्कालीन सेवा', 'national_emergency', '112', 'Maharashtra State Emergency Response Centre', NULL, true, 'Government of India'),
+       ('Emergency Ambulance Service', 'आपातकालीन एम्बुलेंस सेवा', 'आपत्कालीन रुग्णवाहिका सेवा', 'ambulance', '108', 'Maharashtra 108 EMS', NULL, true, 'Government of Maharashtra'),
+       ('Nashik District Civil Hospital', 'नासिक सिविल अस्पताल', 'नाशिक जिल्हा रुग्णालय', 'hospital', '0253-2576106', 'Trimbakeshwar Road, Police Staff Colony, Nashik 422002', ST_SetSRID(ST_MakePoint(73.7731, 19.9987), 4326)::geography, true, 'nashik.gov.in / nmcdm.org.in'),
+       ('Panchavati Police Station', 'पंचवटी पुलिस स्टेशन', 'पंचवटी पोलीस ठाणे', 'police_station', '0253-2629830', 'Near APMC Market, Panchavati, Nashik 422003', ST_SetSRID(ST_MakePoint(73.7941, 20.0092), 4326)::geography, true, 'nashik.gov.in')`,
+    );
+
+    // 9. Official Advisories (Strictly grounded in verified schedules & municipal data)
+    await pool.query(`DELETE FROM announcements`);
+    await pool.query(
+      `INSERT INTO announcements (title_en, title_hi, title_mr, body_en, body_hi, body_mr, severity, source_authority, published_by)
+       VALUES
+       ('Simhastha Kumbh 2027 Key Dates (Confirm with NTKMA)',
+        'सिंहस्थ कुंभ 2027 प्रमुख तिथियाँ',
+        'सिंहस्थ कुंभ २०२७ प्रमुख तारखा',
+        'Dhwajarohan (flag hoisting) occurred on 31 Oct 2026. Principal Amrit Snan dates: 2 Aug 2027 (Ashadh Somvati Amavasya), 31 Aug 2027 (Shravan Amavasya), 11 Sep 2027 (Vaishnava Akharas at Ramkund, Nashik), and 12 Sep 2027 (Shaiva Akharas at Kushavarta Kund, Trimbakeshwar). Closing flag lowering: 24 Jul 2028.',
+        'ध्वजारोहण 31 अक्टूबर 2026 को हुआ। अमृत स्नान तिथियाँ: 2 अगस्त 2027, 31 अगस्त 2027, 11 सितंबर 2027 (नासिक), 12 सितंबर 2027 (त्र्यंबकेश्वर)। समापन: 24 जुलाई 2028।',
+        'ध्वजारोहण ३१ ऑक्टोबर २०२६ रोजी झाले. अमृत स्नान तारखा: २ ऑगस्ट २०२७, ३१ ऑगस्ट २०२७, ११ सप्टेंबर २०२७ (नाशिक), १२ सप्टेंबर २०२७ (त्र्यंबकेश्वर). समापन: २४ जुलै २०२८.',
+        'advisory', 'NTKMA / Nashik Simhastha Schedule', $1),
+       ('Tapovan Sadhugram & Akhara Processions',
+        'तपोवन साधुग्राम एवं अखाड़ा शोभायात्रा',
+        'तपोवन साधुग्राम आणि आखाडा मिरवणूक',
+        'Tapovan in Panchavati serves as the Sadhugram staging ground for Shaiva and Vaishnava Akharas. On Amrit Snan days, inner-city vehicle entry is restricted; use Nimani Bus Stand and designated pedestrian corridors.',
+        'पंचवटी का तपोवन क्षेत्र साधुग्राम का मुख्य केंद्र है। अमृत स्नान के दिनों में शहर में वाहनों का प्रवेश सीमित रहता है; निमाणी बस स्टैंड और पैदल मार्गों का उपयोग करें।',
+        'पंचवटीतील तपोवन हे साधुग्रामाचे मुख्य केंद्र आहे. अमृत स्नानाच्या दिवशी शहरांतर्गत वाहनांना प्रवेश मर्यादित असतो; निमाणी बस स्थानक व पादचारी मार्गांचा वापर करा.',
+        'info', 'Nashik Municipal Corporation / Police Planning', $1),
+       ('Citilinc Bus & 1-Day Pass Transit Guide',
+        'सिटीलिंक बस एवं एक-दिवसीय पास जानकारी',
+        'सिटीलिंक बस आणि एक दिवसीय पास माहिती',
+        'Citilinc Route 245 connects Nashik Road Railway Station to Trimbakeshwar from 04:40 AM (~20 min frequency). Route 266I connects Nashik Road Station to Panchavati Karanja / Nimani. A 1-day Citilinc pass is ₹110; track live buses via the Citilinc app.',
+        'सिटीलिंक रूट 245 नासिक रोड स्टेशन को त्र्यंबकेश्वर से सुबह 4:40 बजे से जोड़ता है। रूट 266I पंचवटी/निमाणी तक जाता है। 1-दिन का पास ₹110 में उपलब्ध है।',
+        'सिटीलिंक मार्ग २४५ नाशिक रोड स्थानक ते त्र्यंबकेश्वर पहाटे ४:४० पासून धावते. मार्ग २६६I पंचवटी/निमाणीला जोडतो. १ दिवसाचा पास ₹११० मध्ये उपलब्ध आहे.',
+        'info', 'NMPML Citilinc / Nashik Transit Directory', $1)`,
+      [adminId],
+    );
+
+    console.log('Real verified Nashik & Trimbakeshwar data seeded successfully.');
+  } finally {
+    await pool.end();
+  }
+}
+
+seed().catch((err) => {
+  console.error('Seed failed:', err);
+  process.exit(1);
+});

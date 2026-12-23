@@ -1,0 +1,28 @@
+{
+  "name": "sarthak-kumbh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SARTHAK कुंभ — Digital Pilgrimage & Smart Mobility Platform for Nashik Kumbh 2027",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @sarthak/api dev",
+    "dev:web": "pnpm --filter @sarthak/web dev",
+    "build": "pnpm -r --filter ./apps/api --filter ./apps/web build",
+    "lint": "pnpm -r --filter ./apps/api --filter ./apps/web lint",
+    "test": "pnpm --filter @sarthak/api test",
+    "db:migrate": "pnpm --filter @sarthak/api db:migrate",
+    "db:seed": "pnpm --filter @sarthak/api db:seed",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "argon2",
+      "esbuild"
+    ]
+  }
+}

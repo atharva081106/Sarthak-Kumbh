@@ -1,0 +1,108 @@
+export type Locale = 'en' | 'hi' | 'mr';
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+  en: 'English',
+  hi: 'हिन्दी',
+  mr: 'मराठी',
+};
+
+export const UI_COPY: Record<Locale, Record<string, string>> = {
+  en: {
+    brandSub: 'Nashik & Trimbakeshwar Pilgrimage Guide',
+    independentNotice: 'Independent Pilgrim Guide — Not an official government portal',
+    navHome: 'Home',
+    navExplore: 'Explore Map',
+    navTransport: 'Transport',
+    navServices: 'Services',
+    navAssistant: 'Assistant',
+    navAccount: 'My Account',
+    emergencyBar: 'Emergency: Police / Fire 112 · Ambulance 108',
+    heroTitle: 'Simhastha Kumbh Nashik, A Divine Experience',
+    heroLead:
+      'Temples, bathing ghats, static shuttle routes, verified stays, and emergency contacts — cached on your device for low-network Snan days.',
+    searchPlaceholder: 'Search places',
+    searchBtn: 'Search',
+    offlineBanner: 'Showing cached offline data. Live updates resume when connectivity returns.',
+    verifiedLabel: 'Verified',
+    sourceLabel: 'Source',
+    amritSnanTitle: 'Amrit Snan schedule',
+    listenGuide: 'Listen (Audio guide)',
+    stopAudio: 'Stop audio',
+    printCard: 'Print offline card',
+    savePlace: 'Save',
+    nearestTitle: 'Nearest essential help & walking time',
+    useMyLocation: 'Use my location',
+    transportTitle: 'Public transport and shuttles',
+    servicesTitle: 'Emergency and safety directory',
+    assistantTitle: 'Pilgrimage assistant',
+  },
+  hi: {
+    brandSub: 'नासिक एवं त्र्यंबकेश्वर तीर्थयात्रा मार्गदर्शिका',
+    independentNotice: 'स्वतंत्र तीर्थयात्री मार्गदर्शिका — आधिकारिक सरकारी पोर्टल नहीं',
+    navHome: 'मुख्य पृष्ठ',
+    navExplore: 'मानचित्र',
+    navTransport: 'परिवहन',
+    navServices: 'सेवाएँ',
+    navAssistant: 'सहायक',
+    navAccount: 'मेरा खाता',
+    emergencyBar: 'आपातकालीन: पुलिस / अग्निशमन 112 · एम्बुलेंस 108',
+    heroTitle: 'सिंहस्थ कुंभ नासिक, एक दिव्य अनुभव',
+    heroLead:
+      'मंदिर, स्नान घाट, बस मार्ग, सत्यापित आवास और आपातकालीन संपर्क — कम नेटवर्क में भी उपलब्ध।',
+    searchPlaceholder: 'स्थान खोजें',
+    searchBtn: 'खोजें',
+    offlineBanner: 'ऑफ़लाइन सहेजा गया डेटा दिखाया जा रहा है। नेटवर्क आने पर लाइव जानकारी मिलेगी।',
+    verifiedLabel: 'सत्यापित',
+    sourceLabel: 'स्रोत',
+    amritSnanTitle: 'अमृत स्नान सारणी',
+    listenGuide: 'सुनें (ऑडियो गाइड)',
+    stopAudio: 'ऑडियो रोकें',
+    printCard: 'ऑफ़लाइन कार्ड प्रिंट करें',
+    savePlace: 'सहेजें',
+    nearestTitle: 'निकटतम आवश्यक सहायता एवं पैदल समय',
+    useMyLocation: 'मेरा स्थान उपयोग करें',
+    transportTitle: 'सार्वजनिक परिवहन एवं शटल बसें',
+    servicesTitle: 'आपातकालीन एवं सुरक्षा निर्देशिका',
+    assistantTitle: 'तीर्थयात्रा सहायक',
+  },
+  mr: {
+    brandSub: 'नाशिक व त्र्यंबकेश्वर तीर्थयात्रा मार्गदर्शक',
+    independentNotice: 'स्वतंत्र यात्रेकरू मार्गदर्शक — अधिकृत शासकीय पोर्टल नाही',
+    navHome: 'मुख्य पान',
+    navExplore: 'नकाशा',
+    navTransport: 'वाहतूक',
+    navServices: 'सेवा',
+    navAssistant: 'सहाय्यक',
+    navAccount: 'माझे खाते',
+    emergencyBar: 'आपत्कालीन: पोलीस / अग्निशमन ११२ · रुग्णवाहिका १०८',
+    heroTitle: 'सिंहस्थ कुंभ नाशिक, एक दिव्य अनुभव',
+    heroLead:
+      'मंदिरे, स्नान घाट, बस मार्ग, निवास आणि आपत्कालीन संपर्क — कमी नेटवर्कमध्येही उपलब्ध.',
+    searchPlaceholder: 'ठिकाण शोधा',
+    searchBtn: 'शोधा',
+    offlineBanner: 'ऑफलाइन जतन केलेली माहिती दाखवली जात आहे.',
+    verifiedLabel: 'पडताळलेले',
+    sourceLabel: 'स्रोत',
+    amritSnanTitle: 'अमृत स्नान वेळापत्रक',
+    listenGuide: 'ऐका (ऑडिओ मार्गदर्शक)',
+    stopAudio: 'ऑडिओ थांबवा',
+    printCard: 'ऑफलाइन कार्ड प्रिंट करा',
+    savePlace: 'जतन करा',
+    nearestTitle: 'जवळची अत्यावश्यक मदत व चालण्याचा वेळ',
+    useMyLocation: 'माझे स्थान वापरा',
+    transportTitle: 'सार्वजनिक वाहतूक व शटल बस',
+    servicesTitle: 'आपत्कालीन व सुरक्षा निर्देशिका',
+    assistantTitle: 'तीर्थयात्रा सहाय्यक',
+  },
+};
+
+export function pickLocalized(
+  locale: Locale,
+  en?: string | null,
+  hi?: string | null,
+  mr?: string | null,
+): string {
+  if (locale === 'hi' && hi) return hi;
+  if (locale === 'mr' && mr) return mr;
+  return en ?? '';
+}

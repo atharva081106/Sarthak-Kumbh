@@ -1,0 +1,16 @@
+{
+  "name": "SARTHAK कुंभ — Nashik Kumbh 2027",
+  "short_name": "SARTHAK कुंभ",
+  "description": "Independent pilgrimage, darshan, and smart mobility guide for Nashik & Trimbakeshwar Kumbh 2027.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#E85D04",
+  "icons": [
+    {
+      "src": "/images/goda-ghat-nashik.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

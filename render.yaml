@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: sarthak-kumbh-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/destinations
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sarthak-kumbh-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: sarthak-kumbh-redis
+          property: connectionString
+
+  - type: keyvalue
+    name: sarthak-kumbh-redis
+    ipAllowList: []
+
+databases:
+  - name: sarthak-kumbh-db
+    databaseName: sarthak_kumbh
+    user: sarthak
