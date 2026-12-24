@@ -421,22 +421,22 @@ export default function HomePage() {
                 Real photographs from past Nashik Kumbh Melas
               </h3>
             </div>
-            <span className="text-xs text-[#7C766E]">Wikimedia Commons · Godavari &amp; Ramkund</span>
+            <span className="text-xs text-[#7C766E]">Nashik Simhastha · Godavari &amp; Ramkund</span>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12 items-stretch">
             {/* Lead Editorial Plate */}
             <figure className="lg:col-span-7 group relative rounded-2xl overflow-hidden bg-[#141210] min-h-[320px] sm:min-h-[380px]">
               <img
-                src="/images/real-kumbh-godavari-ghats.jpg"
-                alt="Pilgrims gathered along the historic stone ghats of the Godavari in Nashik"
+                src="/images/user-kumbh-ghats-crowd.jpg"
+                alt="Pilgrims gathered along both stone banks of the Godavari in Nashik during Simhastha Kumbh"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/90 via-[#141210]/20 to-transparent" />
               <figcaption className="absolute bottom-0 inset-x-0 p-6 sm:p-8 space-y-1.5 text-[#FAF8F3]">
                 <div className="text-xs font-medium text-[#FF9F43] tabular">01 · Godavari Ghats</div>
                 <p className="font-editorial text-xl sm:text-2xl leading-snug">
-                  Pilgrims gathered along the stone steps of Panchavati
+                  Pilgrims gathered along both banks of the Godavari at Panchavati
                 </p>
               </figcaption>
             </figure>
@@ -445,22 +445,22 @@ export default function HomePage() {
             <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-[rgba(20,18,16,0.10)] border-y border-[rgba(20,18,16,0.10)]">
               {[
                 {
-                  src: '/images/real-kumbh-nashik-snan.jpg',
-                  tag: '02 · Ramkund Snan',
-                  title: 'Sacred bathing at Ramkund',
-                  caption: 'Devotees immersed in the Godavari during Simhastha Parvani.',
+                  src: '/images/user-kumbh-amrit-snan.jpg',
+                  tag: '02 · Amrit Snan',
+                  title: 'Sacred river immersion',
+                  caption: 'Ascetic with trishul and damru during the Simhastha Amrit Snan.',
                 },
                 {
-                  src: '/images/real-kumbh-simhastha-crowd.jpg',
-                  tag: '03 · Nashik Simhastha',
-                  title: 'Riverbank congregation',
-                  caption: 'Thousands gathered across both banks of the river in Maharashtra.',
+                  src: '/images/user-kumbh-sadhu-shankh.jpg',
+                  tag: '03 · Akhada Procession',
+                  title: 'Shankhnaad at dawn',
+                  caption: 'Saffron-clad sadhus sounding the conch before the royal bath.',
                 },
                 {
-                  src: '/images/real-kumbh-divya-bhavya.jpg',
-                  tag: '04 · Riverfront Steps',
-                  title: 'Simhastha ghat heritage',
-                  caption: 'Historic riverfront architecture during past Kumbh celebrations.',
+                  src: '/images/user-kumbh-ramkund.jpg',
+                  tag: '04 · Ramkund Ghat',
+                  title: 'Devotees at Ramkund',
+                  caption: 'Pilgrims gathered before the historic golden spire at Ramkund.',
                 },
               ].map((item) => (
                 <figure key={item.src} className="group py-4 flex items-center gap-4">
