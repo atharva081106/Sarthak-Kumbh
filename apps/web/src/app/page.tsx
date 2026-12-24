@@ -510,36 +510,58 @@ export default function HomePage() {
           <div className="marquee-ltr flex w-max gap-6 px-3">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex gap-6 shrink-0" aria-hidden={dup === 1}>
-                {announcements.map((a) => (
+                {announcements.map((a, idx) => {
+                  const titleLower = a.title_en.toLowerCase();
+                  const photo = titleLower.includes('tapovan')
+                    ? '/images/tapovan-laxman-panchavati.jpg'
+                    : titleLower.includes('citilinc') || titleLower.includes('bus')
+                      ? '/images/muktidham-nashik.jpg'
+                      : [
+                          '/images/real-kumbh-nashik-snan.jpg',
+                          '/images/tapovan-laxman-panchavati.jpg',
+                          '/images/muktidham-nashik.jpg',
+                          '/images/trimbakeshwar-hd.jpg',
+                        ][idx % 4];
+                  return (
                   <article
                     key={`${dup}-${a.id}`}
-                    className="w-[330px] sm:w-[410px] shrink-0 bg-white border border-[rgba(20,18,16,0.10)] rounded-xl p-6 flex flex-col justify-between space-y-4 hover-lift"
+                    className="w-[330px] sm:w-[410px] shrink-0 bg-white border border-[rgba(20,18,16,0.10)] rounded-xl overflow-hidden flex flex-col justify-between hover-lift"
                   >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#D94F21]/30 font-medium text-[#D94F21]">
-                          {a.severity === 'urgent' ? 'Urgent' : 'Advisory'}
-                        </span>
-                        <span className="text-[#7C766E] truncate">{a.source_authority}</span>
-                      </div>
-                      <h3 className="font-editorial text-lg text-[#141210] leading-snug">
-                        {pickLocalized(locale, a.title_en, a.title_hi, a.title_mr)}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#524E48] leading-relaxed line-clamp-3">
-                        {pickLocalized(locale, a.body_en, a.body_hi, a.body_mr)}
-                      </p>
+                    <div className="aspect-[16/9] w-full bg-[#141210] overflow-hidden">
+                      <img
+                        src={photo}
+                        alt={pickLocalized(locale, a.title_en, a.title_hi, a.title_mr)}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                    <div className="pt-3 border-t border-[rgba(20,18,16,0.08)]">
-                      <Link
-                        href="/snan-schedule"
-                        tabIndex={dup === 1 ? -1 : undefined}
-                        className="text-xs font-medium text-[#141210] hover:text-[#D94F21]"
-                      >
-                        Read notice →
-                      </Link>
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#D94F21]/30 font-medium text-[#D94F21]">
+                            {a.severity === 'urgent' ? 'Urgent' : 'Advisory'}
+                          </span>
+                          <span className="text-[#7C766E] truncate">{a.source_authority}</span>
+                        </div>
+                        <h3 className="font-editorial text-lg text-[#141210] leading-snug">
+                          {pickLocalized(locale, a.title_en, a.title_hi, a.title_mr)}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#524E48] leading-relaxed line-clamp-3">
+                          {pickLocalized(locale, a.body_en, a.body_hi, a.body_mr)}
+                        </p>
+                      </div>
+                      <div className="pt-3 border-t border-[rgba(20,18,16,0.08)]">
+                        <Link
+                          href="/snan-schedule"
+                          tabIndex={dup === 1 ? -1 : undefined}
+                          className="text-xs font-medium text-[#141210] hover:text-[#D94F21]"
+                        >
+                          Read notice →
+                        </Link>
+                      </div>
                     </div>
                   </article>
-                ))}
+                  );
+                })}
               </div>
             ))}
           </div>
