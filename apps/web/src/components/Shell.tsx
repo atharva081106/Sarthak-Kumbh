@@ -113,15 +113,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const setLocale = (next: Locale) => {
     setLocaleState(next);
     localStorage.setItem('sarthak_locale', next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+    }
   };
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
+  }, [locale]);
 
   const t = UI_COPY[locale];
   const isHome = pathname === '/';
 
   const navItems = [
     { href: '/', label: t.navHome },
-    { href: '/destinations', label: 'Sacred Sites' },
-    { href: '/snan-schedule', label: 'Snan Dates' },
+    { href: '/destinations', label: t.navSites },
+    { href: '/snan-schedule', label: t.navSnan },
     { href: '/explore', label: t.navExplore },
     { href: '/transport', label: t.navTransport },
     { href: '/services', label: t.navServices },
@@ -252,7 +261,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                         isHome ? 'text-[#E5DFD3]' : 'text-[#524E48]'
                       }`}
                     >
-                      Sign out
+                      {t.signOut}
                     </button>
                   </>
                 ) : (
@@ -267,7 +276,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                         isHome ? 'text-[#FAF8F3]' : 'text-[#141210]'
                       }`}
                     >
-                      Sign in
+                      {t.signIn}
                     </button>
                     <Magnet padding={24} magnetStrength={2}>
                       <button
@@ -278,7 +287,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                         }}
                         className="px-3.5 py-1.5 bg-[#D94F21] hover:bg-[#B83E16] text-white text-xs font-medium rounded-lg transition-colors"
                       >
-                        Register
+                        {t.register}
                       </button>
                     </Magnet>
                   </>
@@ -294,7 +303,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               role="status"
               className="bg-[#F2EDE3] border-b border-[rgba(20,18,16,0.10)] px-6 py-2 text-center text-xs text-[#524E48]"
             >
-              Offline mode — displaying cached pilgrimage schedules and emergency contacts.
+              {t.offlineBanner}
             </div>
           )}
           {children}
@@ -343,32 +352,31 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <div className="space-y-2">
               <BrandLogo tone="light" size="sm" />
               <p className="leading-relaxed max-w-xs text-[#C7BFAE]">
-                Independent pilgrimage and mobility guide for Nashik and Trimbakeshwar Simhastha Kumbh 2027.
+                {t.footerDesc}
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="font-medium text-[#FBF6EC]">Directory</div>
+              <div className="font-medium text-[#FBF6EC]">{t.footerDirectory}</div>
               <ul className="space-y-1.5 text-[#C7BFAE]">
-                <li><Link href="/explore" className="hover:text-[#FF9F43]">Geospatial map</Link></li>
-                <li><Link href="/transport" className="hover:text-[#FF9F43]">Shuttle and bus routes</Link></li>
-                <li><Link href="/services" className="hover:text-[#FF9F43]">Stays, food, and parking</Link></li>
+                <li><Link href="/explore" className="hover:text-[#FF9F43]">{t.footerMap}</Link></li>
+                <li><Link href="/transport" className="hover:text-[#FF9F43]">{t.footerRoutes}</Link></li>
+                <li><Link href="/services" className="hover:text-[#FF9F43]">{t.footerStays}</Link></li>
               </ul>
             </div>
 
             <div className="space-y-2">
-              <div className="font-medium text-[#FBF6EC]">Safety & governance</div>
+              <div className="font-medium text-[#FBF6EC]">{t.footerSafety}</div>
               <ul className="space-y-1.5 tabular text-[#C7BFAE]">
-                <li><a href="tel:112" className="hover:text-[#FF9F43]">National emergency: 112</a></li>
-                <li><a href="tel:108" className="hover:text-[#FF9F43]">Ambulance: 108</a></li>
-                <li><Link href="/privacy" className="hover:text-[#FF9F43]">Privacy & DPDP notice</Link></li>
-                <li><Link href="/account" className="hover:text-[#FF9F43]">My Account & verification</Link></li>
+                <li><a href="tel:112" className="hover:text-[#FF9F43]">112</a> · <a href="tel:108" className="hover:text-[#FF9F43]">108</a></li>
+                <li><Link href="/privacy" className="hover:text-[#FF9F43]">{t.footerPrivacy}</Link></li>
+                <li><Link href="/account" className="hover:text-[#FF9F43]">{t.footerAccount}</Link></li>
               </ul>
             </div>
           </div>
           <div className="max-w-[1440px] mx-auto mt-10 pt-6 border-t border-white/10 flex justify-between text-[#9C9486]">
-            <span>Nashik & Trimbakeshwar • Kumbh 2027</span>
-            <span>Every published record carries source and verification timestamp</span>
+            <span>{t.brandSub}</span>
+            <span>{t.footerRightNote}</span>
           </div>
         </footer>
       </div>

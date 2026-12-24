@@ -261,6 +261,7 @@ export default function HomePage() {
           </p>
           <h1 className="sr-only">{t.heroTitle}</h1>
           <BlurText
+            key={locale}
             text={t.heroTitle}
             animateBy="words"
             direction="bottom"
@@ -291,7 +292,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#D94F21] hover:bg-[#B83E16] text-white text-sm font-medium rounded-lg transition-colors shrink-0"
                 >
                   <MapPin className="w-4 h-4" strokeWidth={1.5} />
-                  Explore the map
+                  {t.heroCtaMap}
                 </Link>
               </Magnet>
             </div>
@@ -327,13 +328,13 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-6 pt-1 text-xs text-[#E5DFD3]">
               <Link href="/destinations" className="hover:text-white underline decoration-white/30 underline-offset-4">
-                Sacred sites directory
+                {t.heroLinkSites}
               </Link>
               <Link href="/snan-schedule" className="hover:text-white underline decoration-white/30 underline-offset-4">
-                Amrit Snan dates
+                {t.heroLinkSnan}
               </Link>
               <Link href="/transport" className="hover:text-white underline decoration-white/30 underline-offset-4">
-                Citilinc & MSRTC routes
+                {t.heroLinkRoutes}
               </Link>
             </div>
           </div>
@@ -347,14 +348,14 @@ export default function HomePage() {
       >
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-5 text-[#524E48]">
-            <a href="#summary" className="hover:text-[#D94F21] transition-colors font-medium">Overview</a>
-            <a href="#schedule" className="hover:text-[#D94F21] transition-colors font-medium">Amrit Snan Dates</a>
-            <a href="#updates" className="hover:text-[#D94F21] transition-colors font-medium">Updates</a>
-            <a href="#guides" className="hover:text-[#D94F21] transition-colors font-medium">Travel Guides</a>
-            <a href="#attractions" className="hover:text-[#D94F21] transition-colors font-medium">Key Attractions</a>
+            <a href="#summary" className="hover:text-[#D94F21] transition-colors font-medium">{t.jumpOverview}</a>
+            <a href="#schedule" className="hover:text-[#D94F21] transition-colors font-medium">{t.jumpSchedule}</a>
+            <a href="#updates" className="hover:text-[#D94F21] transition-colors font-medium">{t.jumpUpdates}</a>
+            <a href="#guides" className="hover:text-[#D94F21] transition-colors font-medium">{t.jumpGuides}</a>
+            <a href="#attractions" className="hover:text-[#D94F21] transition-colors font-medium">{t.jumpAttractions}</a>
           </div>
           <div className="text-[#141210] tabular">
-            Next Amrit Snan: <span className="font-semibold text-[#D94F21]">2 Aug 2027</span> ({daysToFirstSnan} days)
+            {t.nextSnanLabel} <span className="font-semibold text-[#D94F21]">2 Aug 2027</span> ({daysToFirstSnan} {t.daysWord})
           </div>
         </div>
       </nav>
@@ -364,14 +365,12 @@ export default function HomePage() {
         <FadeContent blur duration={0.7}>
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 grid gap-14 lg:grid-cols-12 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-medium text-[#D94F21]">Simhastha Mahaparva</p>
+            <p className="text-xs font-medium text-[#D94F21]">{t.summaryEyebrow}</p>
             <h2 className="font-editorial text-3xl sm:text-5xl tracking-[-0.02em] leading-[1.12] text-[#141210]">
-              Twelve years in the turning, anchored along the Godavari
+              {t.summaryTitle}
             </h2>
             <p className="text-base text-[#524E48] leading-relaxed max-w-xl">
-              Observed when Jupiter enters Leo (Simha), the Nashik–Trimbakeshwar Simhastha Kumbh Mela
-              unites Panchavati’s river ghats and Trimbakeshwar’s Jyotirlinga valley. The cycle began
-              with flag hoisting on 31 October 2026 and runs through 24 July 2028.
+              {t.summaryBody}
             </p>
           </div>
 
@@ -380,17 +379,17 @@ export default function HomePage() {
               <div className="space-y-1">
                 <div className="font-editorial text-2xl text-[#D94F21] tabular">31 Oct</div>
                 <div className="text-xs text-[#7C766E] tabular">2026 · Pravesh</div>
-                <p className="text-xs text-[#524E48]">Flag hoisting completed.</p>
+                <p className="text-xs text-[#524E48]">{t.praveshNote}</p>
               </div>
               <div className="space-y-1">
                 <div className="font-editorial text-2xl text-[#141210] tabular">Aug–Sep</div>
                 <div className="text-xs text-[#7C766E] tabular">2027 · Amrit Snan</div>
-                <p className="text-xs text-[#524E48]">Four sacred bathing days.</p>
+                <p className="text-xs text-[#524E48]">{t.amritNote}</p>
               </div>
               <div className="space-y-1">
                 <div className="font-editorial text-2xl text-[#141210] tabular">24 Jul</div>
                 <div className="text-xs text-[#7C766E] tabular">2028 · Gaman</div>
-                <p className="text-xs text-[#524E48]">Closing flag lowering.</p>
+                <p className="text-xs text-[#524E48]">{t.gamanNote}</p>
               </div>
             </div>
 
@@ -416,12 +415,12 @@ export default function HomePage() {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 mt-20 pt-12 border-t border-[rgba(20,18,16,0.10)] space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#D94F21]">Previous Simhastha Archives</p>
+              <p className="text-xs font-medium text-[#D94F21]">{t.archiveEyebrow}</p>
               <h3 className="font-editorial text-2xl sm:text-3xl text-[#141210] mt-1 tracking-[-0.01em]">
-                Real photographs from past Nashik Kumbh Melas
+                {t.archiveTitle}
               </h3>
             </div>
-            <span className="text-xs text-[#7C766E]">Nashik Simhastha · Godavari &amp; Ramkund</span>
+            <span className="text-xs text-[#7C766E]">{t.archiveSource}</span>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12 items-stretch">
@@ -429,14 +428,14 @@ export default function HomePage() {
             <figure className="lg:col-span-7 group relative rounded-2xl overflow-hidden bg-[#141210] min-h-[320px] sm:min-h-[380px]">
               <img
                 src="/images/user-kumbh-ghats-crowd.jpg"
-                alt="Pilgrims gathered along both stone banks of the Godavari in Nashik during Simhastha Kumbh"
+                alt={t.archive1Title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/90 via-[#141210]/20 to-transparent" />
               <figcaption className="absolute bottom-0 inset-x-0 p-6 sm:p-8 space-y-1.5 text-[#FAF8F3]">
                 <div className="text-xs font-medium text-[#FF9F43] tabular">01 · Godavari Ghats</div>
                 <p className="font-editorial text-xl sm:text-2xl leading-snug">
-                  Pilgrims gathered along both banks of the Godavari at Panchavati
+                  {t.archive1Title}
                 </p>
               </figcaption>
             </figure>
@@ -446,21 +445,21 @@ export default function HomePage() {
               {[
                 {
                   src: '/images/user-kumbh-amrit-snan.jpg',
-                  tag: '02 · Amrit Snan',
-                  title: 'Sacred river immersion',
-                  caption: 'Ascetic with trishul and damru during the Simhastha Amrit Snan.',
+                  tag: t.archive2Tag,
+                  title: t.archive2Title,
+                  caption: t.archive2Desc,
                 },
                 {
                   src: '/images/user-kumbh-sadhu-shankh.jpg',
-                  tag: '03 · Akhada Procession',
-                  title: 'Shankhnaad at dawn',
-                  caption: 'Saffron-clad sadhus sounding the conch before the royal bath.',
+                  tag: t.archive3Tag,
+                  title: t.archive3Title,
+                  caption: t.archive3Desc,
                 },
                 {
                   src: '/images/user-kumbh-ramkund.jpg',
-                  tag: '04 · Ramkund Ghat',
-                  title: 'Devotees at Ramkund',
-                  caption: 'Pilgrims gathered before the historic golden spire at Ramkund.',
+                  tag: t.archive4Tag,
+                  title: t.archive4Title,
+                  caption: t.archive4Desc,
                 },
               ].map((item) => (
                 <figure key={item.src} className="group py-4 flex items-center gap-4">
@@ -493,7 +492,7 @@ export default function HomePage() {
         <div className="relative max-w-[1320px] mx-auto px-6 lg:px-10 space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#FF9F43]">Important Schedule</p>
+              <p className="text-xs font-medium text-[#FF9F43]">{t.scheduleEyebrow}</p>
               <h2 className="font-editorial text-3xl sm:text-4xl text-[#FAF8F3]">
                 {t.amritSnanTitle}
               </h2>
@@ -505,10 +504,10 @@ export default function HomePage() {
                   duration={1.4}
                   className="font-editorial text-3xl text-[#FF9F43] tabular"
                 />
-                <span className="ml-2 text-xs text-[#E5DFD3]/75">days to First Amrit Snan</span>
+                <span className="ml-2 text-xs text-[#E5DFD3]/75">{t.daysToSnanLabel}</span>
               </div>
               <Link href="/snan-schedule" className="text-xs font-medium text-[#FF9F43] hover:underline">
-                Full calendar →
+                {t.fullCalendarLink}
               </Link>
             </div>
           </div>
@@ -538,13 +537,13 @@ export default function HomePage() {
       <section id="updates" className="w-full bg-[#FAF8F3] py-20 overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 mb-8 flex items-end justify-between gap-4 border-b border-[rgba(20,18,16,0.12)] pb-4">
           <div>
-            <p className="text-xs font-medium text-[#D94F21]">Official Advisories</p>
+            <p className="text-xs font-medium text-[#D94F21]">{t.updatesEyebrow}</p>
             <h2 className="font-editorial text-2xl sm:text-3xl text-[#141210] mt-1">
-              Latest news and updates
+              {t.updatesTitle}
             </h2>
           </div>
           <Link href="/snan-schedule" className="text-sm font-medium text-[#D94F21] hover:underline">
-            All updates →
+            {t.allUpdatesLink}
           </Link>
         </div>
 
@@ -580,7 +579,7 @@ export default function HomePage() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-[#D94F21]/30 font-medium text-[#D94F21]">
-                            {a.severity === 'urgent' ? 'Urgent' : 'Advisory'}
+                            {a.severity === 'urgent' ? t.urgentTag : t.advisoryTag}
                           </span>
                           <span className="text-[#7C766E] truncate">{a.source_authority}</span>
                         </div>
@@ -597,7 +596,7 @@ export default function HomePage() {
                           tabIndex={dup === 1 ? -1 : undefined}
                           className="text-xs font-medium text-[#141210] hover:text-[#D94F21]"
                         >
-                          Read notice →
+                          {t.readNoticeLink}
                         </Link>
                       </div>
                     </div>
@@ -615,15 +614,15 @@ export default function HomePage() {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 grid gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-4 space-y-6">
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#D94F21]">Curated Travel Guides</p>
+              <p className="text-xs font-medium text-[#D94F21]">{t.guidesEyebrow}</p>
               <h2 className="font-editorial text-3xl text-[#141210]">
-                Tailored to your journey
+                {t.guidesTitle}
               </h2>
               <p className="text-sm text-[#524E48] leading-relaxed">
                 {PERSONA_GUIDES[persona].summary}
               </p>
               <Link href="/guides" className="inline-block text-xs font-medium text-[#D94F21] hover:underline pt-1">
-                Open full end-to-end darshan guides →
+                {t.openGuidesLink}
               </Link>
             </div>
 
@@ -678,13 +677,13 @@ export default function HomePage() {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#D94F21]">Heritage & Temples</p>
+              <p className="text-xs font-medium text-[#D94F21]">{t.attractionsEyebrow}</p>
               <h2 className="font-editorial text-3xl sm:text-4xl text-[#141210] mt-1">
-                Key attractions in Nashik
+                {t.attractionsTitle}
               </h2>
             </div>
             <Link href="/destinations" className="text-sm font-medium text-[#D94F21] hover:underline">
-              Explore all {destinations.length} sacred sites →
+              {t.exploreAllPrefix} {destinations.length} {t.exploreAllSuffix}
             </Link>
           </div>
 

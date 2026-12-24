@@ -153,7 +153,7 @@ const TRIMBAKESHWAR_STAGES: GuideStage[] = [
 ];
 
 export default function DarshanGuidesPage() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const [activeGuide, setActiveGuide] = useState<'panchavati' | 'trimbakeshwar'>('panchavati');
   const [destinations, setDestinations] = useState<GuideDest[]>([]);
   const [routes, setRoutes] = useState<GuideRoute[]>([]);
@@ -209,7 +209,7 @@ export default function DarshanGuidesPage() {
         <div className="relative max-w-[1320px] mx-auto px-6 lg:px-10 py-16 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-medium text-[#FF9F43]">End-to-End Pilgrim Guides</p>
+              <p className="text-xs font-medium text-[#FF9F43]">{t.guidesPageEyebrow}</p>
               <h1 className="font-editorial text-3xl sm:text-5xl tracking-[-0.02em] text-[#FAF8F3]">
                 {guideTitle}
               </h1>
@@ -251,7 +251,7 @@ export default function DarshanGuidesPage() {
                   : 'bg-white/10 text-[#E5DFD3] hover:bg-white/20'
               }`}
             >
-              01 · Panchavati &amp; Ramkund Darshan
+              {t.guide1Tab}
             </button>
             <button
               type="button"
@@ -264,7 +264,7 @@ export default function DarshanGuidesPage() {
                   : 'bg-white/10 text-[#E5DFD3] hover:bg-white/20'
               }`}
             >
-              02 · Shree Trimbakeshwar Jyotirlinga
+              {t.guide2Tab}
             </button>
           </div>
         </div>

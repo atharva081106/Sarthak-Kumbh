@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Send, X } from 'lucide-react';
 import { SadhuAvatar } from '@/components/SadhuAvatar';
+import { useLocale } from '@/components/Shell';
 import { API_BASE } from '@/lib/api';
 
 interface ChatMessage {
@@ -24,17 +25,12 @@ const QUICK_TOPICS = [
 ];
 
 export function KumbhSarthiWidget() {
+  const { locale, t } = useLocale();
   const [open, setOpen] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      role: 'bot',
-      text: 'Namaste! I am KumbhSarthi. Ask me about Amrit Snan 2027 dates, temples, Citilinc bus routes, parking, stays, or emergency contacts.',
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -66,7 +62,7 @@ export function KumbhSarthiWidget() {
       const res = await fetch(`${API_BASE}/assistant/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: trimmed }),
+        body: JSON.stringify({ query: trimmed, language: locale }),
       });
 
       if (!res.ok) throw new Error('API unavailable');
@@ -114,9 +110,9 @@ export function KumbhSarthiWidget() {
               }}
               className="text-left space-y-1 group"
             >
-              <div className="font-medium text-[#D94F21]">Namaste from KumbhSarthi</div>
+              <div className="font-medium text-[#D94F21]">{t.sarthiPopupTitle}</div>
               <p className="text-[#524E48] leading-relaxed group-hover:text-[#141210] transition-colors">
-                Ask me about Amrit Snan dates, temples, buses, or 112 help.
+                {t.sarthiPopupBody}
               </p>
             </button>
             <button
@@ -143,7 +139,7 @@ export function KumbhSarthiWidget() {
               <SadhuAvatar size={36} speaking={loading} />
               <div>
                 <div className="font-editorial text-base leading-tight">KumbhSarthi</div>
-                <div className="text-[11px] text-[#E5DFD3]/75">Verified Kumbh 2027 Guide</div>
+                <div className="text-[11px] text-[#E5DFD3]/75">{t.sarthiSub}</div>
               </div>
             </div>
             <button
@@ -158,6 +154,11 @@ export function KumbhSarthiWidget() {
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+            <div className="flex flex-col items-start">
+              <div className="max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed bg-white border border-[rgba(20,18,16,0.10)] text-[#141210] rounded-bl-sm">
+                {t.sarthiWelcome}
+              </div>
+            </div>
             {messages.map((m) => (
               <div
                 key={m.id}
@@ -251,7 +252,7 @@ export function KumbhSarthiWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask KumbhSarthi anything..."
+              placeholder={t.sarthiPlaceholder}
               className="flex-1 px-3 py-2 bg-[#FAF8F3] border border-[rgba(20,18,16,0.12)] rounded-xl text-xs text-[#141210] focus:outline-none focus:border-[#D94F21]"
             />
             <button

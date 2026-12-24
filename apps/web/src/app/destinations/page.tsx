@@ -85,9 +85,9 @@ export default function DestinationsDirectoryPage() {
     <div className="max-w-[1320px] mx-auto px-6 lg:px-10 py-10 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[rgba(20,18,16,0.10)] pb-5">
         <div>
-          <p className="text-xs font-medium text-[#D94F21]">Sampoorna Kumbh Darshan</p>
+          <p className="text-xs font-medium text-[#D94F21]">{t.sitesEyebrow}</p>
           <h1 className="font-editorial text-3xl text-[#141210] mt-1">
-            Sacred ghats, temples, and heritage sites
+            {t.sitesHeading}
           </h1>
         </div>
 
