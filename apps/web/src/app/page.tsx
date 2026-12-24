@@ -201,7 +201,7 @@ export default function HomePage() {
       fetchWithOfflineFallback<{ items: Announcement[] }>('/announcements', 'announcements', { items: [] }),
     ]).then(([dRes, aRes]) => {
       setDestinations(dRes.data.items);
-      setAnnouncements(aRes.data.items.slice(0, 3));
+      setAnnouncements(aRes.data.items);
     });
   }, []);
 
@@ -553,16 +553,19 @@ export default function HomePage() {
               <div key={dup} className="flex gap-6 shrink-0" aria-hidden={dup === 1}>
                 {announcements.map((a, idx) => {
                   const titleLower = a.title_en.toLowerCase();
-                  const photo = titleLower.includes('tapovan')
-                    ? '/images/tapovan-laxman-panchavati.jpg'
-                    : titleLower.includes('citilinc') || titleLower.includes('bus')
-                      ? '/images/muktidham-nashik.jpg'
-                      : [
-                          '/images/real-kumbh-nashik-snan.jpg',
-                          '/images/tapovan-laxman-panchavati.jpg',
-                          '/images/muktidham-nashik.jpg',
-                          '/images/trimbakeshwar-hd.jpg',
-                        ][idx % 4];
+                  const photo = titleLower.includes('trimbakeshwar')
+                    ? '/images/trimbakeshwar-hd.jpg'
+                    : titleLower.includes('tapovan') || titleLower.includes('sadhugram')
+                      ? '/images/tapovan-laxman-panchavati.jpg'
+                      : titleLower.includes('airport') || titleLower.includes('citilinc') || titleLower.includes('bus')
+                        ? '/images/muktidham-nashik.jpg'
+                        : [
+                            '/images/real-kumbh-nashik-snan.jpg',
+                            '/images/tapovan-laxman-panchavati.jpg',
+                            '/images/muktidham-nashik.jpg',
+                            '/images/trimbakeshwar-hd.jpg',
+                            '/images/goda-ghat-nashik.jpg',
+                          ][idx % 5];
                   return (
                   <article
                     key={`${dup}-${a.id}`}
