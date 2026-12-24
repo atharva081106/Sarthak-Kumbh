@@ -1,6 +1,7 @@
-const CACHE_NAME = 'sarthak-kumbh-v2';
+const CACHE_NAME = 'sarthak-kumbh-v3';
 const OFFLINE_ASSETS = [
   '/',
+  '/guides',
   '/destinations',
   '/snan-schedule',
   '/explore',

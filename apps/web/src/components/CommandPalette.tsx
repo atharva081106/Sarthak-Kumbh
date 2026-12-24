@@ -21,6 +21,7 @@ interface QuickRoute {
 }
 
 const STATIC_ACTIONS = [
+  { label: 'Panchavati, Ramkund & Trimbakeshwar Guides', href: '/guides', tag: 'Guides' },
   { label: 'Amrit Snan 2027 Schedule & Dates', href: '/snan-schedule', tag: 'Schedule' },
   { label: 'Explore Geospatial Map & Nearest Help', href: '/explore', tag: 'Map' },
   { label: 'Citilinc & MSRTC Shuttle Routes', href: '/transport', tag: 'Transit' },

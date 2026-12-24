@@ -40,12 +40,54 @@ interface Announcement {
   source_authority: string;
 }
 
-type PersonaKey = 'pilgrim' | 'senior' | 'international' | 'resident';
+type PersonaKey = 'panchavati' | 'trimbakeshwar' | 'pilgrim' | 'senior' | 'international' | 'resident';
 
 const PERSONA_GUIDES: Record<
   PersonaKey,
   { label: string; summary: string; steps: { title: string; desc: string; href: string }[] }
 > = {
+  panchavati: {
+    label: 'Panchavati & Ramkund Darshan Guide',
+    summary: 'End-to-end itinerary from Nimani through Ramkund, Kapaleshwar, Kalaram Mandir, Sita Gufa, and Tapovan.',
+    steps: [
+      {
+        title: 'Ramkund Ghat & Ganga Godavari Mandir',
+        desc: 'Holy snan at Ramkund (open 24h; evening aarti ~19:00) and the 12-year Simhastha shrine.',
+        href: '/guides',
+      },
+      {
+        title: 'Kapaleshwar, Kalaram & Sita Gufa Walk',
+        desc: 'Visit Kapaleshwar Mahadev (05:00–22:00), 1792 Kalaram Mandir (05:30–21:30), and Sita Gufa.',
+        href: '/guides',
+      },
+      {
+        title: 'Tapovan Sangam & Citilinc 266I Access',
+        desc: 'Reach Panchavati via Citilinc 266I from Nashik Road Station; emergency desk 0253-2629830.',
+        href: '/guides',
+      },
+    ],
+  },
+  trimbakeshwar: {
+    label: 'Shree Trimbakeshwar Jyotirlinga Guide',
+    summary: 'End-to-end pilgrimage from Nashik Road / CBS to Kushavarta Kund and the Trimbakeshwar Jyotirlinga.',
+    steps: [
+      {
+        title: 'Citilinc 245 & MSRTC Valley Transit',
+        desc: 'Board Route 245 from Nashik Road Station (04:40–21:00, every 20m) or MSRTC from CBS/Nimani.',
+        href: '/guides',
+      },
+      {
+        title: 'Kushavarta Kund Holy Snan',
+        desc: 'Symbolic source of the Godavari (05:00–21:00) and Shaiva Akhara Amrit Snan site (12 Sep 2027).',
+        href: '/guides',
+      },
+      {
+        title: 'Jyotirlinga Darshan & Bhakt Niwas',
+        desc: 'Open 05:30–21:00 (sanctum break ~12:00–16:00); traditional attire for garbhagriha.',
+        href: '/guides',
+      },
+    ],
+  },
   pilgrim: {
     label: 'First-time Pilgrim',
     summary: 'Essential route from arrival at Nashik Road to the Panchavati ghats and stays.',
@@ -148,7 +190,7 @@ const DESTINATION_PHOTOS: Record<string, string> = {
 export default function HomePage() {
   const { locale, t } = useLocale();
   const [heroQuery, setHeroQuery] = useState('');
-  const [persona, setPersona] = useState<PersonaKey>('pilgrim');
+  const [persona, setPersona] = useState<PersonaKey>('panchavati');
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [remoteRoutes, setRemoteRoutes] = useState<{ id: string; route_code: string; name_en: string }[]>([]);
@@ -580,6 +622,9 @@ export default function HomePage() {
               <p className="text-sm text-[#524E48] leading-relaxed">
                 {PERSONA_GUIDES[persona].summary}
               </p>
+              <Link href="/guides" className="inline-block text-xs font-medium text-[#D94F21] hover:underline pt-1">
+                Open full end-to-end darshan guides →
+              </Link>
             </div>
 
             <div className="flex flex-col border-t border-[rgba(20,18,16,0.12)]">
