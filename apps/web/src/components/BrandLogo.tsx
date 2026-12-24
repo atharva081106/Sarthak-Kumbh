@@ -44,7 +44,7 @@ export function BrandLogo({
           size === 'sm' ? 'text-base' : 'text-xl'
         } ${isLight ? 'text-[#FAF8F3]' : 'text-[#141210]'}`}
       >
-        Sarthak <span className="text-[#D94F21]">कुंभ</span>
+        Sarthak <span className="font-devanagari text-[#D94F21]">कुंभ</span>
       </span>
     </span>
   );

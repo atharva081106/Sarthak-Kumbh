@@ -119,6 +119,12 @@ importers:
       '@fontsource/noto-sans-devanagari':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/rozha-one':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/tiro-devanagari-marathi':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@hugeicons/core-free-icons':
         specifier: ^4.3.3
         version: 4.5.1
@@ -545,6 +551,12 @@ packages:
 
   '@fontsource/noto-sans-devanagari@5.3.2':
     resolution: {integrity: sha512-+Xavw/t+nCMCdfY/SF0HSkObUjBK09I60fKTy4JMK8jEHKy1ihXJksO47qyiwN9ZH3JviQubvIKJCA3yfHiPHA==}
+
+  '@fontsource/rozha-one@5.3.1':
+    resolution: {integrity: sha512-r/0oh9jWiMxhejII9XroyCoS+PohcLR21nXoRtxmvOKHIZhJa2LgAtcfVsxLHVPSSr1t/M94MV3Y7ZovjFDkZA==}
+
+  '@fontsource/tiro-devanagari-marathi@5.3.1':
+    resolution: {integrity: sha512-WXkG5ZtjlB4AZ+/b5DxEwY5F2EEqBfKYsX+EgC98Q34EFT+oQrLQGYDiQtoE008DQTWDvcwa/FkzjI+shTEUOA==}
 
   '@hugeicons/core-free-icons@4.5.1':
     resolution: {integrity: sha512-tufgZAhqSRbGedE6mFWB1lCWwsYa+qnKty6k78H8wJ/fNaAlY64YqP5i8eT9Mnm1I/JJGNRg93ILRmgsgKEMYA==}
@@ -3892,6 +3904,10 @@ snapshots:
   '@fontsource/libre-baskerville@5.3.1': {}
 
   '@fontsource/noto-sans-devanagari@5.3.2': {}
+
+  '@fontsource/rozha-one@5.3.1': {}
+
+  '@fontsource/tiro-devanagari-marathi@5.3.1': {}
 
   '@hugeicons/core-free-icons@4.5.1': {}
 

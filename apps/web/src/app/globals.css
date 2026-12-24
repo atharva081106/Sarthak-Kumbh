@@ -41,14 +41,18 @@ html {
 body {
   background-color: var(--bg-alabaster);
   color: var(--ink-obsidian);
-  font-family: "DM Sans", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+  font-family: "DM Sans", "Tiro Devanagari Marathi", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, .font-editorial {
-  font-family: "Libre Baskerville", Georgia, "Noto Sans Devanagari", serif;
+  font-family: "Libre Baskerville", "Rozha One", "Tiro Devanagari Marathi", Georgia, serif;
   font-weight: 400;
+}
+
+.font-devanagari {
+  font-family: "Rozha One", "Tiro Devanagari Marathi", serif;
 }
 
 .tabular {

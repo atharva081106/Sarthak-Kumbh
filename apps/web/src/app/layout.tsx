@@ -6,6 +6,8 @@ import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
 import '@fontsource/noto-sans-devanagari/400.css';
 import '@fontsource/noto-sans-devanagari/500.css';
+import '@fontsource/rozha-one/400.css';
+import '@fontsource/tiro-devanagari-marathi/400.css';
 import { Shell } from '@/components/Shell';
 import './globals.css';
 
