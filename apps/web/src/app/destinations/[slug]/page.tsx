@@ -37,10 +37,10 @@ const DESTINATION_PHOTOS: Record<string, string> = {
   'kushavarta-kund-trimbakeshwar': '/images/kushavarta-kund.jpg',
   'sita-gufa-panchavati': '/images/sita-gufa-panchavati.jpg',
   'muktidham-nashik-road': '/images/muktidham-nashik.jpg',
-  'tapovan-nashik': '/images/panchavati-ramkund.webp',
-  'ganga-godavari-ramkund': '/images/godavari-aarti-dusk.jpg',
-  'kapaleshwar-temple-panchavati': '/images/panchavati-ramkund.webp',
-  'sundarnarayan-temple-nashik': '/images/kalaram-temple-hd.jpg',
+  'tapovan-nashik': '/images/tapovan-laxman-panchavati.jpg',
+  'ganga-godavari-ramkund': '/images/ganga-godavari-nashik.jpg',
+  'kapaleshwar-temple-panchavati': '/images/godavari-river-nashik.jpg',
+  'sundarnarayan-temple-nashik': '/images/sundarnarayan-panchavati.jpg',
 };
 
 export default function DestinationDetailPage() {
