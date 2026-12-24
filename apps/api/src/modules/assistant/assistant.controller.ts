@@ -58,7 +58,7 @@ export class AssistantController {
     ];
     if (scheduleKeywords.some((kw) => lower.includes(kw))) {
       const anns = await this.db.query(
-        `SELECT title_en, body_en, source_authority FROM announcements ORDER BY created_at DESC LIMIT 3`,
+        `SELECT title_en, body_en, source_authority FROM announcements ORDER BY published_at DESC LIMIT 3`,
       );
       return {
         mode: 'verified_knowledge',
