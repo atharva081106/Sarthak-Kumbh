@@ -254,12 +254,13 @@ export default function ExploreMapPage() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-8 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[rgba(15,14,13,0.12)] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[rgba(20,18,16,0.10)] pb-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-3xl text-[#0F0E0D]">
+          <p className="text-xs font-medium text-[#D94F21]">Interactive Valley Map</p>
+          <h1 className="font-editorial text-2xl sm:text-3xl text-[#141210] mt-1">
             {t.navExplore}
           </h1>
-          <p className="text-sm text-[#4A453E] mt-1">
+          <p className="text-sm text-[#524E48] mt-1">
             Verified temples, ghats, and public transport stops with offline coordinate cache
           </p>
         </div>
@@ -267,7 +268,7 @@ export default function ExploreMapPage() {
           <button
             type="button"
             onClick={requestUserLocation}
-            className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#E85D04] hover:bg-[#C84B00] text-white rounded-lg text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#D94F21] hover:bg-[#B83E16] text-white rounded-lg text-xs font-medium transition-colors"
           >
             <Compass className="w-4 h-4" strokeWidth={1.5} />
             {t.useMyLocation}

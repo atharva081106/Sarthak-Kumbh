@@ -30,6 +30,19 @@ interface DestinationDetail {
   accessibility_json?: { wheelchair?: boolean; drinkingWater?: boolean; medicalPost?: boolean };
 }
 
+const DESTINATION_PHOTOS: Record<string, string> = {
+  'ramkund-panchavati': '/images/goda-ghat-nashik.jpg',
+  'kalaram-temple-panchavati': '/images/kalaram-temple-hd.jpg',
+  'trimbakeshwar-jyotirlinga': '/images/trimbakeshwar-hd.jpg',
+  'kushavarta-kund-trimbakeshwar': '/images/kushavarta-kund.jpg',
+  'sita-gufa-panchavati': '/images/sita-gufa-panchavati.jpg',
+  'muktidham-nashik-road': '/images/muktidham-nashik.jpg',
+  'tapovan-nashik': '/images/panchavati-ramkund.webp',
+  'ganga-godavari-ramkund': '/images/godavari-aarti-dusk.jpg',
+  'kapaleshwar-temple-panchavati': '/images/panchavati-ramkund.webp',
+  'sundarnarayan-temple-nashik': '/images/kalaram-temple-hd.jpg',
+};
+
 export default function DestinationDetailPage() {
   const params = useParams<{ slug: string }>();
   const { locale, t } = useLocale();
@@ -81,11 +94,19 @@ export default function DestinationDetailPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-10 space-y-6">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-[#524E48] hover:text-[#141210]">
-        <ArrowLeft className="w-3.5 h-3.5" /> Back to directory
+      <Link href="/destinations" className="inline-flex items-center gap-1.5 text-xs text-[#524E48] hover:text-[#141210]">
+        <ArrowLeft className="w-3.5 h-3.5" /> Back to sacred sites
       </Link>
 
-      <article className="bg-white border border-[rgba(20,18,16,0.10)] rounded-xl p-6 sm:p-8 space-y-6">
+      <article className="bg-white border border-[rgba(20,18,16,0.10)] rounded-xl overflow-hidden">
+        <div className="h-56 sm:h-72 w-full bg-[#141210] overflow-hidden">
+          <img
+            src={DESTINATION_PHOTOS[item.slug] || '/images/goda-ghat-nashik.jpg'}
+            alt={pickLocalized(locale, item.name_en, item.name_hi, item.name_mr)}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="capitalize font-medium text-[#D94F21]">
             {item.category} · {item.zone}
@@ -157,6 +178,7 @@ export default function DestinationDetailPage() {
           </button>
         </div>
         {saveMsg && <p className="text-xs text-[#D94F21]">{saveMsg}</p>}
+        </div>
       </article>
     </div>
   );
