@@ -20,6 +20,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @sarthak/api test
+      - run: pnpm lint
       - run: pnpm build
       - run: node -c infra/scripts/e2e-smoke.mjs && node -c infra/scripts/a11y-check.mjs
 

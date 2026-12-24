@@ -288,7 +288,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 pb-16 md:pb-0">{children}</main>
+        <main className="flex-1 pb-16 md:pb-0">
+          {!isOnline && (
+            <div
+              role="status"
+              className="bg-[#F2EDE3] border-b border-[rgba(20,18,16,0.10)] px-6 py-2 text-center text-xs text-[#524E48]"
+            >
+              Offline mode — displaying cached pilgrimage schedules and emergency contacts.
+            </div>
+          )}
+          {children}
+        </main>
 
         <AuthModal
           open={authOpen}

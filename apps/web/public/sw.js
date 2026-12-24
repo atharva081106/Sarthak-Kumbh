@@ -1,5 +1,16 @@
-const CACHE_NAME = 'sarthak-kumbh-v1';
-const OFFLINE_ASSETS = ['/', '/explore', '/transport', '/services', '/privacy', '/manifest.json'];
+const CACHE_NAME = 'sarthak-kumbh-v2';
+const OFFLINE_ASSETS = [
+  '/',
+  '/destinations',
+  '/snan-schedule',
+  '/explore',
+  '/transport',
+  '/services',
+  '/assistant',
+  '/privacy',
+  '/manifest.json',
+  '/icon.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -28,6 +39,12 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/'))),
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('/');
+          return new Response('Offline', { status: 503 });
+        }),
+      ),
   );
 });

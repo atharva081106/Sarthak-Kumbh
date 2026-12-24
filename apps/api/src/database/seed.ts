@@ -55,9 +55,18 @@ async function seed() {
       return userId;
     };
 
-    const adminId = await upsertUser('admin@sarthakkumbh.example', adminPass, 'Platform Super Admin', 'super_admin');
-    const reviewerId = await upsertUser('reviewer@sarthakkumbh.example', reviewerPass, 'Cultural Content Reviewer', 'content_reviewer');
-    const editorId = await upsertUser('editor@sarthakkumbh.example', editorPass, 'Heritage Content Editor', 'content_editor');
+    let adminId: string | null = null;
+    let reviewerId: string | null = null;
+    let editorId: string | null = null;
+
+    if (process.env.NODE_ENV !== 'production' || process.env.SEED_STAFF === 'true') {
+      adminId = await upsertUser('admin@sarthakkumbh.example', adminPass, 'Platform Super Admin', 'super_admin');
+      reviewerId = await upsertUser('reviewer@sarthakkumbh.example', reviewerPass, 'Cultural Content Reviewer', 'content_reviewer');
+      editorId = await upsertUser('editor@sarthakkumbh.example', editorPass, 'Heritage Content Editor', 'content_editor');
+    } else {
+      const existingAdmin = await pool.query<{ id: string }>(`SELECT id FROM users ORDER BY created_at ASC LIMIT 1`);
+      adminId = existingAdmin.rows[0]?.id ?? null;
+    }
 
     // 3. Real Transit Organisation: Nashik Mahanagar Parivahan Mahamandal Ltd (Citilinc)
     const existingOrg = await pool.query(

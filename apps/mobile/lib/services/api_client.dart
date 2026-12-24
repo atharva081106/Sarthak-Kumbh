@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ApiClient {
   static const String baseUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://10.0.2.2:4000/api/v1',
+    defaultValue: 'https://sarthak-kumbh.onrender.com/api/v1',
   );
 
   Future<Map<String, dynamic>> getWithCache(String path, String cacheKey) async {
