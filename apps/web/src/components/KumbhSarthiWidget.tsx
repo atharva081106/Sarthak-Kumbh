@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Send, X } from 'lucide-react';
+import { SadhuAvatar } from '@/components/SadhuAvatar';
 import { API_BASE } from '@/lib/api';
 
 interface ChatMessage {
@@ -24,6 +25,7 @@ const QUICK_TOPICS = [
 
 export function KumbhSarthiWidget() {
   const [open, setOpen] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -33,6 +35,23 @@ export function KumbhSarthiWidget() {
       text: 'Namaste! I am KumbhSarthi. Ask me about Amrit Snan 2027 dates, temples, Citilinc bus routes, parking, stays, or emergency contacts.',
     },
   ]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const dismissed = sessionStorage.getItem('kumbhsarthi_popup_dismissed') === '1';
+    if (dismissed) return;
+    const timer = setTimeout(() => {
+      setShowPopup(true);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const dismissPopup = () => {
+    setShowPopup(false);
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('kumbhsarthi_popup_dismissed', '1');
+    }
+  };
 
   async function sendQuery(text: string) {
     const trimmed = text.trim();
@@ -79,7 +98,39 @@ export function KumbhSarthiWidget() {
   }
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-5 z-40 no-print">
+    <div className="fixed bottom-20 md:bottom-6 right-5 z-40 no-print flex flex-col items-end">
+      {/* Proactive Welcome Popup on Visit */}
+      {!open && showPopup && (
+        <div
+          role="status"
+          className="mb-3 max-w-[270px] bg-[#FAF8F3] border border-[rgba(20,18,16,0.16)] rounded-2xl rounded-br-sm shadow-xl p-3.5 text-xs text-[#141210] hero-enter"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                dismissPopup();
+                setOpen(true);
+              }}
+              className="text-left space-y-1 group"
+            >
+              <div className="font-medium text-[#D94F21]">Namaste from KumbhSarthi</div>
+              <p className="text-[#524E48] leading-relaxed group-hover:text-[#141210] transition-colors">
+                Ask me about Amrit Snan dates, temples, buses, or 112 help.
+              </p>
+            </button>
+            <button
+              type="button"
+              onClick={dismissPopup}
+              aria-label="Dismiss KumbhSarthi welcome"
+              className="p-1 rounded-md text-[#7C766E] hover:text-[#141210] hover:bg-[#F2EDE3] shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {open && (
         <div
           role="dialog"
@@ -87,11 +138,9 @@ export function KumbhSarthiWidget() {
           className="mb-3 w-[340px] sm:w-[385px] max-h-[75vh] bg-[#FAF8F3] border border-[rgba(20,18,16,0.16)] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Header */}
-          <div className="bg-[#141210] text-[#FAF8F3] px-4 py-3.5 flex items-center justify-between">
+          <div className="bg-[#141210] text-[#FAF8F3] px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-full bg-[#D94F21] flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-white" strokeWidth={1.75} />
-              </span>
+              <SadhuAvatar size={36} speaking={loading} />
               <div>
                 <div className="font-editorial text-base leading-tight">KumbhSarthi</div>
                 <div className="text-[11px] text-[#E5DFD3]/75">Verified Kumbh 2027 Guide</div>
@@ -217,15 +266,18 @@ export function KumbhSarthiWidget() {
         </div>
       )}
 
-      {/* Floating Circle Launcher */}
+      {/* Floating Animated Sadhu Circle Launcher */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          dismissPopup();
+          setOpen((v) => !v);
+        }}
         aria-label={open ? 'Close KumbhSarthi' : 'Open KumbhSarthi chatbot'}
         title="KumbhSarthi — Ask anything about Kumbh"
-        className="ml-auto w-14 h-14 rounded-full bg-[#D94F21] hover:bg-[#B83E16] text-white shadow-xl ring-4 ring-[#141210]/15 flex items-center justify-center transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+        className="w-15 h-15 rounded-full bg-[#141210] shadow-xl ring-2 ring-[#D94F21] flex items-center justify-center overflow-hidden transition-transform hover:scale-105 active:scale-95 cursor-pointer"
       >
-        {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
+        {open ? <X className="w-6 h-6 text-[#FAF8F3]" /> : <SadhuAvatar size={56} speaking={loading} />}
       </button>
     </div>
   );

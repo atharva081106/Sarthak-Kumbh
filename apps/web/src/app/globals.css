@@ -88,6 +88,46 @@ h1, h2, h3, .font-editorial {
   animation: kenBurns 7.5s ease-out forwards;
 }
 
+@keyframes sadhuBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes sadhuFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes sadhuTalk {
+  0%, 100% {
+    transform: scaleY(0.7);
+  }
+  50% {
+    transform: scaleY(1.25);
+  }
+}
+
+.sadhu-eyes {
+  animation: sadhuBlink 4.6s ease-in-out infinite;
+}
+
+.sadhu-float {
+  animation: sadhuFloat 3.4s ease-in-out infinite;
+}
+
+.sadhu-talk {
+  transform-origin: 32px 39px;
+  animation: sadhuTalk 0.45s ease-in-out infinite;
+}
+
 .hover-lift {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -103,6 +143,9 @@ h1, h2, h3, .font-editorial {
   }
   .hero-enter,
   .ken-burns,
+  .sadhu-eyes,
+  .sadhu-float,
+  .sadhu-talk,
   .hover-lift {
     animation: none !important;
     transition: none !important;
