@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   description:
     'Independent digital pilgrimage, darshan, and smart mobility guide for Nashik and Trimbakeshwar Simhastha Kumbh 2027.',
   manifest: '/manifest.json',
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

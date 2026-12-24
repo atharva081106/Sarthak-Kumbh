@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { Bus, Compass, Home, Map as MapIcon, Search, Sun, User, Wifi, WifiOff } from 'lucide-react';
 import Magnet from '@/components/reactbits/Magnet/Magnet';
 import { AuthModal } from '@/components/AuthModal';
+import { BrandLogo } from '@/components/BrandLogo';
 import { CommandPalette } from '@/components/CommandPalette';
 import { LOCALE_LABELS, Locale, UI_COPY } from '@/lib/i18n';
 
@@ -144,13 +145,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           }
         >
           <div className="max-w-[1320px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
-            <Link
-              href="/"
-              className={`font-editorial text-xl tracking-tight ${
-                isHome ? 'text-[#FAF8F3]' : 'text-[#141210]'
-              }`}
-            >
-              Sarthak <span className="text-[#D94F21]">कुंभ</span>
+            <Link href="/" aria-label="Sarthak Kumbh Home">
+              <BrandLogo tone={isHome ? 'light' : 'dark'} />
             </Link>
 
             <nav className="hidden md:flex items-center gap-4 lg:gap-5 whitespace-nowrap" aria-label="Primary Navigation">
@@ -346,9 +342,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <footer className="hidden md:block bg-[#0F0E0D] text-[#F3EAD8] py-12 px-6 lg:px-12 text-xs">
           <div className="max-w-[1440px] mx-auto grid gap-8 md:grid-cols-3">
             <div className="space-y-2">
-              <div className="font-editorial text-base text-[#FBF6EC]">
-                Sarthak <span className="text-[#E85D04]">कुंभ</span>
-              </div>
+              <BrandLogo tone="light" size="sm" />
               <p className="leading-relaxed max-w-xs text-[#C7BFAE]">
                 Independent pilgrimage and mobility guide for Nashik and Trimbakeshwar Simhastha Kumbh 2027.
               </p>
