@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { Bus, Compass, Home, Map as MapIcon, Search, Sun, User, Wifi, WifiOff } from 'lucide-react';
+import { Bus, Compass, Home, Map as MapIcon, Search, Sun, User } from 'lucide-react';
 import Magnet from '@/components/reactbits/Magnet/Magnet';
 import { AuthModal } from '@/components/AuthModal';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -125,7 +125,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
     { href: '/transport', label: t.navTransport },
     { href: '/services', label: t.navServices },
     { href: '/assistant', label: t.navAssistant },
-    { href: '/account', label: t.navAccount },
   ];
 
   return (
@@ -144,12 +143,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
               : 'sticky top-0 z-30 bg-[#FAF8F3]/95 backdrop-blur-sm border-b border-[rgba(20,18,16,0.10)]'
           }
         >
-          <div className="max-w-[1320px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
-            <Link href="/" aria-label="Sarthak Kumbh Home">
+          <div className="w-full px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
+            <Link href="/" aria-label="Sarthak Kumbh Home" className="shrink-0">
               <BrandLogo tone={isHome ? 'light' : 'dark'} />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-4 lg:gap-5 whitespace-nowrap" aria-label="Primary Navigation">
+            <nav className="hidden lg:flex items-center gap-6 whitespace-nowrap" aria-label="Primary Navigation">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
@@ -159,11 +158,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
                     className={`text-sm transition-colors whitespace-nowrap ${
                       isHome
                         ? active
-                          ? 'text-[#FBF6EC] font-medium underline decoration-[#E85D04] decoration-2 underline-offset-8'
-                          : 'text-[#F3EAD8]/85 hover:text-[#FBF6EC]'
+                          ? 'text-[#FAF8F3] font-medium underline decoration-[#D94F21] decoration-2 underline-offset-8'
+                          : 'text-[#E5DFD3]/85 hover:text-[#FAF8F3]'
                         : active
-                          ? 'text-[#0F0E0D] font-medium underline decoration-[#E85D04] decoration-2 underline-offset-8'
-                          : 'text-[#4A453E] hover:text-[#0F0E0D]'
+                          ? 'text-[#141210] font-medium underline decoration-[#D94F21] decoration-2 underline-offset-8'
+                          : 'text-[#524E48] hover:text-[#141210]'
                     }`}
                   >
                     {item.label}
@@ -172,21 +171,19 @@ export function Shell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Quick search"
                 title="Quick search (Ctrl+K)"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border transition-colors ${
+                className={`p-1.5 rounded-lg border transition-colors ${
                   isHome
-                    ? 'border-white/20 text-[#F3EAD8] hover:bg-white/10'
+                    ? 'border-white/20 text-[#E5DFD3] hover:bg-white/10'
                     : 'border-[rgba(20,18,16,0.12)] text-[#524E48] hover:bg-[#F2EDE3]'
                 }`}
               >
                 <Search className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline">Search</span>
-                <kbd className="hidden xl:inline text-[10px] opacity-70">Ctrl K</kbd>
               </button>
 
               <button
@@ -198,37 +195,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   highContrast
                     ? 'bg-[#D94F21] text-white border-[#D94F21]'
                     : isHome
-                      ? 'border-white/20 text-[#F3EAD8] hover:bg-white/10'
+                      ? 'border-white/20 text-[#E5DFD3] hover:bg-white/10'
                       : 'border-[rgba(20,18,16,0.12)] text-[#524E48] hover:bg-[#F2EDE3]'
                 }`}
               >
                 <Sun className="w-3.5 h-3.5" />
               </button>
 
-              <span
-                title={isOnline ? 'Online · Offline cache active' : 'Offline mode · Using cached data'}
-                className={`hidden xl:inline-flex items-center gap-1 text-[11px] ${
-                  isOnline
-                    ? isHome ? 'text-[#A7F3D0]' : 'text-[#1E6B52]'
-                    : 'text-[#FF9F43]'
-                }`}
-              >
-                {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-              </span>
-              <div className="flex items-center gap-2.5" role="group" aria-label="Language Selector">
+              <div className="hidden sm:flex items-center gap-2.5 whitespace-nowrap" role="group" aria-label="Language Selector">
                 {(['en', 'hi', 'mr'] as Locale[]).map((code) => (
                   <button
                     key={code}
                     type="button"
                     onClick={() => setLocale(code)}
-                    className={`text-xs transition-colors ${
+                    className={`text-xs transition-colors whitespace-nowrap ${
                       isHome
                         ? locale === code
-                          ? 'text-[#FBF6EC] font-medium underline decoration-[#E85D04] underline-offset-4'
-                          : 'text-[#F3EAD8]/70 hover:text-[#FBF6EC]'
+                          ? 'text-[#FAF8F3] font-medium underline decoration-[#D94F21] underline-offset-4'
+                          : 'text-[#E5DFD3]/70 hover:text-[#FAF8F3]'
                         : locale === code
-                          ? 'text-[#0F0E0D] font-medium underline decoration-[#E85D04] underline-offset-4'
-                          : 'text-[#7A7368] hover:text-[#0F0E0D]'
+                          ? 'text-[#141210] font-medium underline decoration-[#D94F21] underline-offset-4'
+                          : 'text-[#7C766E] hover:text-[#141210]'
                     }`}
                   >
                     {LOCALE_LABELS[code]}
@@ -237,13 +224,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div
-                className={`flex items-center gap-2.5 pl-3 border-l ${
-                  isHome ? 'border-white/20' : 'border-[rgba(15,14,13,0.12)]'
+                className={`flex items-center gap-3 pl-3 border-l whitespace-nowrap ${
+                  isHome ? 'border-white/20' : 'border-[rgba(20,18,16,0.12)]'
                 }`}
               >
                 <a
                   href="tel:112"
-                  className="hidden xl:inline text-xs font-medium text-[#FF9F43] hover:underline tabular mr-1"
+                  className="hidden xl:inline text-xs font-medium text-[#FF9F43] hover:underline tabular whitespace-nowrap"
                 >
                   112 SOS
                 </a>
@@ -251,8 +238,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   <>
                     <Link
                       href="/account"
-                      className={`hidden sm:inline text-xs font-medium hover:text-[#E85D04] ${
-                        isHome ? 'text-[#FBF6EC]' : 'text-[#0F0E0D]'
+                      className={`hidden sm:inline text-xs font-medium hover:text-[#D94F21] whitespace-nowrap ${
+                        isHome ? 'text-[#FAF8F3]' : 'text-[#141210]'
                       }`}
                     >
                       {userEmail.split('@')[0]}
@@ -260,8 +247,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
                     <button
                       type="button"
                       onClick={signOut}
-                      className={`text-xs hover:text-[#E85D04] ${
-                        isHome ? 'text-[#F3EAD8]' : 'text-[#4A453E]'
+                      className={`text-xs hover:text-[#D94F21] whitespace-nowrap ${
+                        isHome ? 'text-[#E5DFD3]' : 'text-[#524E48]'
                       }`}
                     >
                       Sign out
@@ -275,8 +262,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
                         setAuthMode('login');
                         setAuthOpen(true);
                       }}
-                      className={`text-xs font-medium hover:text-[#E85D04] ${
-                        isHome ? 'text-[#FBF6EC]' : 'text-[#0F0E0D]'
+                      className={`text-xs font-medium hover:text-[#D94F21] whitespace-nowrap ${
+                        isHome ? 'text-[#FAF8F3]' : 'text-[#141210]'
                       }`}
                     >
                       Sign in

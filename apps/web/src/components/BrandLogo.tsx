@@ -9,7 +9,7 @@ export function BrandLogo({
   const dim = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8';
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0">
       <svg
         viewBox="0 0 64 64"
         fill="none"
@@ -40,7 +40,7 @@ export function BrandLogo({
         />
       </svg>
       <span
-        className={`font-editorial tracking-tight ${
+        className={`font-editorial tracking-tight whitespace-nowrap ${
           size === 'sm' ? 'text-base' : 'text-xl'
         } ${isLight ? 'text-[#FAF8F3]' : 'text-[#141210]'}`}
       >
