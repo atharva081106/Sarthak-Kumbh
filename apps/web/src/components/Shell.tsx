@@ -8,6 +8,7 @@ import Magnet from '@/components/reactbits/Magnet/Magnet';
 import { AuthModal } from '@/components/AuthModal';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CommandPalette } from '@/components/CommandPalette';
+import { KumbhSarthiWidget } from '@/components/KumbhSarthiWidget';
 import { LOCALE_LABELS, Locale, UI_COPY } from '@/lib/i18n';
 
 interface LocaleContextValue {
@@ -296,6 +297,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           onSuccess={(user) => setUserEmail(user.email)}
         />
         <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+        <KumbhSarthiWidget />
 
         {/* Mobile Bottom Navigation (5 balanced icon + label tabs) */}
         <nav
